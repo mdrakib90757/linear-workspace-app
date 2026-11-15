@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Sales Rep - Premium Dashboard Mock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #eef1f6;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #f8fafc;
+      --bg-hover: #f1f4f9;
+      --primary: #6155f5;
+      --primary-light: #eceafe;
+      --primary-dark: #4b3ec7;
+      --primary-gradient: linear-gradient(135deg, #5746ea 0%, #7d5cf7 100%);
+      --accent-green: #22c55e;
+      --accent-green-bg: #dcfce7;
+      --accent-amber: #f59e0b;
+      --accent-amber-bg: #fef3c7;
+      --accent-blue: #3b82f6;
+      --accent-blue-bg: #dbeafe;
+      --accent-dark: #2b2d35;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --text-subtle: #9ca3af;
+      --border-color: #f0f2f5;
+      --border-card: #eaecf1;
+      --shadow-outer: 0 30px 60px -12px rgba(50, 50, 93, 0.08), 0 18px 36px -18px rgba(0, 0, 0, 0.05);
+      --shadow-card: 0 4px 16px -2px rgba(0, 0, 0, 0.03), 0 2px 4px -2px rgba(0, 0, 0, 0.02);
+      --radius-app: 28px;
+      --radius-card: 20px;
+      --radius-pill: 9999px;
+      --transition-smooth: all 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-fast: all 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-outer);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px 20px;
+      color: var(--text-main);
+    }
+
+    /* App Frame Container */
+    .app-wrapper {
+      width: 100%;
+      max-width: 1380px;
+      background: var(--bg-card);
+      border-radius: var(--radius-app);
+      box-shadow: var(--shadow-outer);
+      display: flex;
+      overflow: hidden;
+      min-height: 860px;
+      position: relative;
+    }
+
+    /* ============================================================
+       SIDEBAR
+       ============================================================ */
+    .sidebar {
+      width: 250px;
+      background: #ffffff;
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      padding: 28px 20px 24px 20px;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+      padding-left: 6px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(97, 85, 245, 0.35);
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.3px;
+    }
+
+    .nav-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-subtle);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      padding-left: 10px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 24px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 14px;
+      color: #555b6d;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: var(--transition-fast);
+    }
+
+    .nav-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+    }
+
+    .nav-item.active {
+      background: #f4f6fa;
+      color: var(--text-main);
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 22px;
+      border-radius: 0 4px 4px 0;
+      background: var(--primary);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: inherit;
+    }
+
+    .nav-badge {
+      background: var(--primary);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 10px;
+      min-width: 20px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(97, 85, 245, 0.3);
+    }
+
+    .nav-chevron {
+      color: #9ca3af;
+      font-size: 12px;
+    }
+
+    .sidebar-spacer {
+      flex: 1;
+    }
+
+    /* AI Promo Banner Card */
+    .ai-banner-card {
+      background: var(--primary-gradient);
+      border-radius: 18px;
+      padding: 18px 16px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 24px -4px rgba(97, 85, 245, 0.4);
+      margin-top: 15px;
+    }
+
+    .ai-banner-card::before {
+      content: '';
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    .ai-banner-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .ai-banner-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .ai-banner-desc {
+      font-size: 11px;
+      opacity: 0.85;
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+
+    .ai-banner-btn {
+      width: 100%;
+      background: white;
+      color: var(--primary);
+      border: none;
+      padding: 9px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: var(--transition-fast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .ai-banner-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ============================================================
+       MAIN CONTENT CONTAINER
+       ============================================================ */
+    .main-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #fafbfc;
+      overflow-y: auto;
+      max-height: 940px;
+    }
+
+    /* Top Navigation Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 36px 16px 36px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f4f6fa;
+      border-radius: var(--radius-pill);
+      padding: 9px 18px;
+      width: 280px;
+      border: 1px solid transparent;
+      transition: var(--transition-fast);
+    }
+
+    .search-box:focus-within {
+      background: #ffffff;
+      border-color: #d1d5db;
+      box-shadow: 0 0 0 3px rgba(97, 85, 245, 0.1);
+    }
+
+    .search-input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 13.5px;
+      color: var(--text-main);
+      width: 100%;
+    }
+
+    .search-input::placeholder {
+      color: #9ca3af;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .icon-action-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #f4f6fa;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555b6d;
+      cursor: pointer;
+      position: relative;
+      transition: var(--transition-fast);
+    }
+
+    .icon-action-btn:hover {
+      background: #e9edf4;
+      color: var(--text-main);
+    }
+
+    .notification-dot {
+      position: absolute;
+      top: 10px;
+      right: 11px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ef4444;
+    }
+
+    .user-profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 12px 4px 4px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .user-profile-pill:hover {
+      background: #f4f6fa;
+    }
+
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .user-name-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .user-email {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Content Area */
+    .content-area {
+      padding: 28px 36px 36px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      position: relative;
+    }
+
+    /* Dynamic View Transition Container */
+    .view-content {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .view-content.animating-out {
+      opacity: 0;
+      transform: translateY(16px) scale(0.99);
+    }
+
+    .view-content.animating-in {
+      animation: viewSlideIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes viewSlideIn {
+      0% {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Dashboard Header */
+    .dashboard-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .header-text h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .header-text p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .date-filter-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-dark);
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(43, 45, 53, 0.2);
+      transition: var(--transition-fast);
+    }
+
+    .date-filter-btn:hover {
+      background: #1e2025;
+      transform: translateY(-1px);
+    }
+
+    /* ============================================================
+       ROW 1: STAT METRIC CARDS (4 CARDS)
+       ============================================================ */
+    .stat-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: var(--transition-smooth);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.06);
+    }
+
+    .stat-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .stat-icon-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-icon-wrap {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .icon-purple {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .icon-amber {
+      background: var(--accent-amber-bg);
+      color: var(--accent-amber);
+    }
+
+    .icon-blue {
+      background: var(--accent-blue-bg);
+      color: var(--accent-blue);
+    }
+
+    .icon-green {
+      background: var(--accent-green-bg);
+      color: var(--accent-green);
+    }
+
+    .stat-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .stat-arrow {
+      color: #9ca3af;
+      font-size: 13px;
+      transition: transform 0.2s;
+    }
+
+    .stat-card:hover .stat-arrow {
+      transform: translate(2px, -2px);
+      color: var(--text-main);
+    }
+
+    .stat-value {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .stat-trend {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      width: fit-content;
+      background: #f0fdf4;
+      color: #16a34a;
+      border: 1px solid #dcfce7;
+    }
+
+    /* ============================================================
+       ROW 2: CHARTS & OVERVIEW ROW (3 CARDS)
+       ============================================================ */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap: 18px;
+    }
+
+    .chart-card {
+      background: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 20px;
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: var(--transition-smooth);
+    }
+
+    .chart-card:hover {
+      box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.05);
+    }
+
+    .chart-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .chart-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .chart-big-number {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .chart-badge-small {
+      font-size: 11px;
+      font-weight: 700;
+      color: #16a34a;
+      background: #f0fdf4;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Leads Overview - Stem / Bar Chart */
+    .leads-chart-wrapper {
+      position: relative;
+      height: 140px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 10px 8px 4px 8px;
+      margin-top: auto;
+    }
+
+    .stem-bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      flex: 1;
+    }
+
+    .stem-line-container {
+      height: 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      position: relative;
+      width: 100%;
+    }
+
+    .stem-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #8b5cf6;
+      margin-bottom: -3px;
+      z-index: 2;
+    }
+
+    .stem-line {
+      width: 2px;
+      background: #e2e8f0;
+      border-radius: 2px;
+      transition: height 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .stem-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #9ca3af;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    /* Active Highlighted Column for Tuesday */
+    .stem-bar-col.active-stem .stem-line-container::before {
+      content: '';
+      position: absolute;
+      inset: -6px -2px -2px -2px;
+      background: linear-gradient(180deg, rgba(237, 233, 254, 0.7) 0%, rgba(245, 243, 255, 0.2) 100%);
+      border-radius: 12px;
+      z-index: 0;
+    }
+
+    .stem-bar-col.active-stem .stem-dot {
+      background: var(--primary);
+      box-shadow: 0 0 10px rgba(97, 85, 245, 0.6);
+    }
+
+    .stem-bar-col.active-stem .stem-line {
+      background: var(--primary);
+    }
+
+    .stem-bar-col.active-stem .stem-label {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(97, 85, 245, 0.4);
+    }
+
+    .stem-tooltip-pill {
+      position: absolute;
+      top: -24px;
+      background: var(--primary);
+      color: white;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 4px 10px rgba(97, 85, 245, 0.4);
+      z-index: 10;
+      animation: floatBadge 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatBadge {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-4px); }
+    }
+
+    /* Conversion Rate - Donut Chart */
+    .conversion-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-card-action-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #f4f6fa;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #374151;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .chart-card-action-btn:hover {
+      background: #e9edf4;
+      color: var(--text-main);
+      transform: translate(1px, -1px);
+    }
+
+    .donut-chart-container {
+      position: relative;
+      height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0 6px 0;
+    }
+
+    .donut-svg-wrapper {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .donut-svg-exact {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.05));
+    }
+
+    .donut-slice {
+      transition: transform 0.25s ease, filter 0.25s ease;
+      cursor: pointer;
+    }
+
+    .donut-slice:hover {
+      filter: brightness(1.06);
+      transform: scale(1.02);
+      transform-origin: 100px 100px;
+    }
+
+    /* Floating Badges Over Slices */
+    .donut-badge-box {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      z-index: 5;
+      pointer-events: none;
+      user-select: none;
+      animation: badgeFloat 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes badgeFloat {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-3px); }
+    }
+
+    .badge-wins {
+      top: 14px;
+      left: 20px;
+      background: #2b2f36;
+      color: #ffffff;
+      padding: 5px 8px;
+      border-radius: 8px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+      text-align: left;
+    }
+
+    .badge-lost {
+      bottom: 42px;
+      left: 6px;
+      background: #2b2f36;
+      color: #ffffff;
+      padding: 5px 8px;
+      border-radius: 8px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+      text-align: left;
+    }
+
+    .badge-in-progress {
+      top: 56px;
+      right: 4px;
+      background: linear-gradient(135deg, rgba(168, 143, 248, 0.85) 0%, rgba(132, 105, 238, 0.95) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      padding: 6px 10px;
+      border-radius: 9px;
+      box-shadow: 0 8px 20px rgba(99, 85, 245, 0.35);
+      text-align: left;
+    }
+
+    .badge-value-primary {
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .badge-sub-label {
+      font-size: 9.5px;
+      font-weight: 500;
+      opacity: 0.88;
+      line-height: 1.15;
+    }
+
+    /* Bottom Legend with Rounded Squares */
+    .donut-legend-exact {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .legend-exact-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-square {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+    }
+
+    .square-won { background: #22c55e; }
+    .square-lost { background: #2d3139; }
+    .square-progress { background: #6355ff; }
+
+    /* Pipeline Value - Stacked Bar Chart */
+    .pipeline-chart-wrapper {
+      position: relative;
+      height: 140px;
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      padding-top: 8px;
+      margin-top: auto;
+    }
+
+    .chart-y-axis {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 105px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #9ca3af;
+      padding-bottom: 22px;
+    }
+
+    .bars-container {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      height: 115px;
+    }
+
+    .pipeline-bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stacked-pills {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 3px;
+      height: 85px;
+      justify-content: flex-start;
+    }
+
+    .bar-pill-segment {
+      width: 18px;
+      height: 5px;
+      border-radius: 3px;
+      background: #e5e7eb;
+      transition: background 0.3s;
+    }
+
+    .bar-pill-segment.active-purple {
+      background: var(--primary);
+      box-shadow: 0 0 6px rgba(97, 85, 245, 0.4);
+    }
+
+    .bar-week-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #9ca3af;
+    }
+
+    /* ============================================================
+       ROW 3: BOTTOM SECTION (TEAM TABLE + AI INSIGHT)
+       ============================================================ */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 18px;
+    }
+
+    /* Team Performance Card */
+    .team-card {
+      background: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 22px;
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .team-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .team-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .team-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-pill-subtle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f4f6fa;
+      color: #4b5563;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .btn-pill-subtle:hover {
+      background: #e9edf4;
+      color: var(--text-main);
+    }
+
+    .team-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .team-table th {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #9ca3af;
+      padding: 10px 12px;
+      border-bottom: 1px solid #f1f3f7;
+    }
+
+    .team-table td {
+      padding: 12px 12px;
+      vertical-align: middle;
+      border-bottom: 1px solid #f8fafc;
+      font-size: 13px;
+    }
+
+    .team-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .member-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .member-checkbox {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent-green);
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .member-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .member-details {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3;
+    }
+
+    .member-name {
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 13.5px;
+    }
+
+    .member-role {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .value-cell {
+      font-weight: 600;
+      color: #374151;
+      font-size: 13px;
+    }
+
+    .status-badge-active {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #16a34a;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-badge-active::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    /* AI Insight Card */
+    .ai-insight-card {
+      background: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 22px;
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .ai-card-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .ai-card-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* 3D Glowing Purple AI Sphere */
+    .ai-orb-container {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      margin: 10px 0 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ai-orb {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #b89aff 0%, #6d4aff 35%, #2a1170 80%, #150645 100%);
+      box-shadow: 0 0 25px rgba(110, 74, 255, 0.6), inset 0 -6px 12px rgba(0, 0, 0, 0.4), inset 0 4px 10px rgba(255, 255, 255, 0.4);
+      animation: orbPulse 4s ease-in-out infinite alternate;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ai-orb::after {
+      content: '';
+      position: absolute;
+      top: -10%;
+      left: -10%;
+      right: -10%;
+      bottom: -10%;
+      background: radial-gradient(circle at 70% 70%, rgba(236, 72, 153, 0.45) 0%, transparent 60%);
+      mix-blend-mode: screen;
+      animation: orbRotate 8s linear infinite;
+    }
+
+    @keyframes orbPulse {
+      0% {
+        transform: scale(0.96);
+        box-shadow: 0 0 18px rgba(110, 74, 255, 0.45);
+      }
+      100% {
+        transform: scale(1.04);
+        box-shadow: 0 0 35px rgba(110, 74, 255, 0.75), 0 0 10px rgba(236, 72, 153, 0.4);
+      }
+    }
+
+    @keyframes orbRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .ai-greeting-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .ai-greeting-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+
+    /* Prompt Suggestion Chips */
+    .ai-chips-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      width: 100%;
+    }
+
+    .ai-chip {
+      background: #f4f6fa;
+      border: 1px solid #e5e9f0;
+      color: #4b5563;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .ai-chip:hover {
+      background: var(--primary-light);
+      border-color: #c4b5fd;
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* AI Input Field */
+    .ai-input-pill {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-pill);
+      padding: 6px 6px 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      transition: var(--transition-fast);
+    }
+
+    .ai-input-pill:focus-within {
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(97, 85, 245, 0.12);
+    }
+
+    .ai-input-icon {
+      color: #9ca3af;
+      cursor: pointer;
+    }
+
+    .ai-input-text {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+
+    .ai-input-text::placeholder {
+      color: #9ca3af;
+    }
+
+    .ai-send-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(97, 85, 245, 0.35);
+      transition: var(--transition-fast);
+    }
+
+    .ai-send-btn:hover {
+      background: var(--primary-dark);
+      transform: scale(1.05);
+    }
+
+    /* Staggered card animation classes */
+    .fade-up-1 { animation: cardEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
+    .fade-up-2 { animation: cardEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
+    .fade-up-3 { animation: cardEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.20s both; }
+
+    @keyframes cardEntrance {
+      0% {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Demo notification toast */
+    .demo-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #111827;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1000;
+    }
+
+    .demo-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main App Frame -->
+  <div class="app-wrapper">
+
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <aside class="sidebar">
+      <!-- Brand Logo -->
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <span class="brand-title">AI Sales Rep</span>
+      </div>
+
+      <!-- Menu Navigation -->
+      <div class="nav-group-title">Menu</div>
+      <ul class="nav-list">
+        <li class="nav-item active" data-tab="dashboard">
+          <div class="nav-left">
+            <span class="nav-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+            </span>
+            <span>Dashboard</span>
+          </div>
+          <span class="nav-chevron">›</span>
+        </li>
+        <li class="nav-item" data-tab="leads">
+          <div class="nav-left">
+            <span class="nav-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </span>
+            <span>Leads</span>
+          </div>
+          <span class="nav-badge">248</span>
+        </li>
+        <li class="nav-item" data-tab="pipeline">
+          <div class="nav-left">
+            <span class="nav-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+              </svg>
+            </span>
+            <span>Pipeline</span>
+          </div>
+        </li>
+        <li class="nav-item" data-tab="team">
+          <div class="nav-left">
+            <span class="nav-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="11" cy="7" r="4"></circle>
+                <line x1="19" y1="8" x2="19" y2="14"></line>
+                <line x1="22" y1="11" x2="16" y2="11"></line>
+              </svg>
+            </span>
+            <span>Team</span>
+          </div>
+        </li>
+        <li class="nav-item" data-tab="task">
+          <div class="nav-left">
+            <span class="nav-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 11 12 14 22 4"></polyline>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+            </span>
+            <span>Task</span>
+          </div>
+        </li>
+      </ul>
+
+      <!-- Lower Navigation -->
+      <ul class="nav-list" style="margin-top: 10px;">
+        <li class="nav-item" data-tab="notification">
+          <div class="nav-left">
+            <span class="nav-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </span>
+            <span>Notification</span>
+          </div>
+          <span class="nav-badge">3</span>
+        </li>
+        <li class="nav-item" data-tab="setting">
+          <div class="nav-left">
+            <span class="nav-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </span>
+            <span>Setting</span>
+          </div>
+        </li>
+        <li class="nav-item" data-tab="help">
+          <div class="nav-left">
+            <span class="nav-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </span>
+            <span>Help & Support</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="sidebar-spacer"></div>
+
+      <!-- AI Promo Banner Card -->
+      <div class="ai-banner-card">
+        <div class="ai-banner-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v3m0 12v3M3 12h3m12 0h3"></path>
+            <circle cx="12" cy="12" r="4"></circle>
+          </svg>
+        </div>
+        <div class="ai-banner-title">Boost Your Sales with AI</div>
+        <div class="ai-banner-desc">Let AI find opportunities and help you close more deals.</div>
+        <button class="ai-banner-btn" onclick="triggerToast('Exploring AI insights...')">
+          Explore AI Insights
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main-container">
+
+      <!-- Top Navigation Bar -->
+      <header class="top-bar">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" class="search-input" placeholder="Search">
+        </div>
+
+        <div class="top-bar-right">
+          <button class="icon-action-btn" title="Chat" onclick="triggerToast('Chat messages opened')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </button>
+
+          <button class="icon-action-btn" title="Notifications" onclick="triggerToast('Notifications checked')">
+            <span class="notification-dot"></span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </button>
+
+          <div class="user-profile-pill" onclick="triggerToast('Profile settings: Totok Michael')">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Avatar" class="user-avatar">
+            <div class="user-info">
+              <div class="user-name-row">
+                <span>Totok Michael</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+              <span class="user-email">tmichael@gmail.com</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Content Container -->
+      <section class="content-area">
+        
+        <div id="dynamicViewContainer" class="view-content animating-in">
+
+          <!-- Dashboard Header -->
+          <div class="dashboard-header fade-up-1">
+            <div class="header-text">
+              <h1 id="pageTitle">Dashboard</h1>
+              <p id="pageSubtitle">Good morning, Totok! Here's what's happening with your sales today.</p>
+            </div>
+            <button class="date-filter-btn" onclick="triggerToast('Date range selector opened')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>Last 7 days</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <!-- ROW 1: 4 STAT METRIC CARDS -->
+          <div class="stat-cards-grid fade-up-1">
+            <!-- Card 1 -->
+            <div class="stat-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-title">
+                  <div class="stat-icon-wrap icon-purple">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="9" cy="7" r="4"></circle>
+                    </svg>
+                  </div>
+                  <span class="stat-title">Total Leads</span>
+                </div>
+                <span class="stat-arrow">↗</span>
+              </div>
+              <div class="stat-value count-up" data-target="248">248</div>
+              <div class="stat-trend">
+                <span>+12%</span>
+                <span style="color:#6b7280; font-weight:500;">VS Last Week</span>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="stat-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-title">
+                  <div class="stat-icon-wrap icon-amber">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                  </div>
+                  <span class="stat-title">Converted</span>
+                </div>
+                <span class="stat-arrow">↗</span>
+              </div>
+              <div class="stat-value count-up" data-target="42">42</div>
+              <div class="stat-trend">
+                <span>+8%</span>
+                <span style="color:#6b7280; font-weight:500;">VS Last Week</span>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="stat-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-title">
+                  <div class="stat-icon-wrap icon-blue">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <line x1="12" y1="1" x2="12" y2="23"></line>
+                      <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                  </div>
+                  <span class="stat-title">Pipeline Value</span>
+                </div>
+                <span class="stat-arrow">↗</span>
+              </div>
+              <div class="stat-value count-currency" data-target="184500">$184,500</div>
+              <div class="stat-trend">
+                <span>+24%</span>
+                <span style="color:#6b7280; font-weight:500;">VS Last Week</span>
+              </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="stat-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-title">
+                  <div class="stat-icon-wrap icon-green">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                      <polyline points="17 6 23 6 23 12"></polyline>
+                    </svg>
+                  </div>
+                  <span class="stat-title">Conversion Rate</span>
+                </div>
+                <span class="stat-arrow">↗</span>
+              </div>
+              <div class="stat-value">16.9%</div>
+              <div class="stat-trend">
+                <span>+3.5%</span>
+                <span style="color:#6b7280; font-weight:500;">VS Last Week</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROW 2: 3 ANALYTICS CHARTS -->
+          <div class="charts-grid fade-up-2">
+            <!-- Chart 1: Leads Overview -->
+            <div class="chart-card">
+              <div class="chart-card-header">
+                <span class="chart-card-title">Leads Overview</span>
+                <span class="stat-arrow">↗</span>
+              </div>
+              <div class="chart-big-number">248</div>
+              <div class="leads-chart-wrapper">
+                <!-- Sunday -->
+                <div class="stem-bar-col">
+                  <div class="stem-line-container">
+                    <div class="stem-dot"></div>
+                    <div class="stem-line" style="height: 38px;"></div>
+                  </div>
+                  <span class="stem-label">S</span>
+                </div>
+                <!-- Monday -->
+                <div class="stem-bar-col">
+                  <div class="stem-line-container">
+                    <div class="stem-dot"></div>
+                    <div class="stem-line" style="height: 52px;"></div>
+                  </div>
+                  <span class="stem-label">M</span>
+                </div>
+                <!-- Tuesday (Active Glowing Column) -->
+                <div class="stem-bar-col active-stem">
+                  <span class="stem-tooltip-pill">+52</span>
+                  <div class="stem-line-container">
+                    <div class="stem-dot"></div>
+                    <div class="stem-line" style="height: 78px;"></div>
+                  </div>
+                  <span class="stem-label">T</span>
+                </div>
+                <!-- Wednesday -->
+                <div class="stem-bar-col">
+                  <div class="stem-line-container">
+                    <div class="stem-dot"></div>
+                    <div class="stem-line" style="height: 44px;"></div>
+                  </div>
+                  <span class="stem-label">W</span>
+                </div>
+                <!-- Thursday -->
+                <div class="stem-bar-col">
+                  <div class="stem-line-container">
+                    <div class="stem-dot"></div>
+                    <div class="stem-line" style="height: 58px;"></div>
+                  </div>
+                  <span class="stem-label">T</span>
+                </div>
+                <!-- Friday -->
+                <div class="stem-bar-col">
+                  <div class="stem-line-container">
+                    <div class="stem-dot"></div>
+                    <div class="stem-line" style="height: 32px;"></div>
+                  </div>
+                  <span class="stem-label">F</span>
+                </div>
+                <!-- Saturday -->
+                <div class="stem-bar-col">
+                  <div class="stem-line-container">
+                    <div class="stem-dot"></div>
+                    <div class="stem-line" style="height: 46px;"></div>
+                  </div>
+                  <span class="stem-label">S</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chart 2: Conversion Rate Donut -->
+            <div class="chart-card conversion-card">
+              <div class="chart-card-header">
+                <span class="chart-card-title">Conversion Rate</span>
+                <button class="chart-card-action-btn" title="View details" onclick="triggerToast('Conversion Rate details')">↗</button>
+              </div>
+              <div class="donut-chart-container">
+                <div class="donut-svg-wrapper">
+                  <svg class="donut-svg-exact" viewBox="0 0 200 200">
+                    <!-- Outer Concentric Dashed Orbit Ring -->
+                    <circle cx="100" cy="100" r="74" fill="none" stroke="#e5e9f0" stroke-width="1.5" stroke-dasharray="3.5 3.5" opacity="0.9" />
+
+                    <!-- Slices with Small Central Hole: Center=(100,100), Outer R=56, Inner r=18 -->
+                    <!-- 1. Purple Slice ("In Progress" ~65%, from 12 o'clock clockwise to ~7:48 o'clock) -->
+                    <path class="donut-slice" d="M 100 44 A 56 56 0 1 1 54.7 132.9 L 85.44 110.58 A 18 18 0 1 0 100 82 Z" fill="#6d48ff" />
+
+                    <!-- 2. Dark Charcoal Slice ("Lost" ~22%, from ~7:48 o'clock to ~10:26 o'clock) -->
+                    <path class="donut-slice" d="M 54.7 132.9 A 56 56 0 0 1 59.18 61.67 L 86.88 87.68 A 18 18 0 0 0 85.44 110.58 Z" fill="#2d3139" />
+
+                    <!-- 3. Vibrant Green Slice ("Wins" ~13%, from ~10:26 o'clock to 12 o'clock) -->
+                    <path class="donut-slice" d="M 59.18 61.67 A 56 56 0 0 1 100 44 L 100 82 A 18 18 0 0 0 86.88 87.68 Z" fill="#2bd84d" />
+
+                    <!-- Center Crisp White Hole -->
+                    <circle cx="100" cy="100" r="17.5" fill="#ffffff" />
+                  </svg>
+
+                  <!-- Floating Badge 1: 13% Wins (Top-Left) -->
+                  <div class="donut-badge-box badge-wins">
+                    <span class="badge-value-primary">13%</span>
+                    <span class="badge-sub-label">Wins</span>
+                  </div>
+
+                  <!-- Floating Badge 2: 23% Lost (Mid-Left) -->
+                  <div class="donut-badge-box badge-lost">
+                    <span class="badge-value-primary">23%</span>
+                    <span class="badge-sub-label">Lost</span>
+                  </div>
+
+                  <!-- Floating Badge 3: 65% In Progress (Right Side with Frosted Glass & Purple Gradient) -->
+                  <div class="donut-badge-box badge-in-progress">
+                    <span class="badge-value-primary">65% In</span>
+                    <span class="badge-sub-label">Progress</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Legend (Exact Match with Square Bullets) -->
+              <div class="donut-legend-exact">
+                <div class="legend-exact-item">
+                  <span class="legend-square square-won"></span>
+                  <span>Won</span>
+                </div>
+                <div class="legend-exact-item">
+                  <span class="legend-square square-lost"></span>
+                  <span>Lost</span>
+                </div>
+                <div class="legend-exact-item">
+                  <span class="legend-square square-progress"></span>
+                  <span>In Progress</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chart 3: Pipeline Value Weekly Bars -->
+            <div class="chart-card">
+              <div class="chart-card-header">
+                <span class="chart-card-title">Pipeline Value</span>
+                <span class="stat-arrow">↗</span>
+              </div>
+              <div class="chart-big-number">
+                <span>$184,500</span>
+                <span class="chart-badge-small">+24</span>
+              </div>
+              <div class="pipeline-chart-wrapper">
+                <div class="chart-y-axis">
+                  <span>15</span>
+                  <span>10</span>
+                  <span>5</span>
+                  <span>0</span>
+                </div>
+                <div class="bars-container">
+                  <!-- W1 -->
+                  <div class="pipeline-bar-col">
+                    <div class="stacked-pills">
+                      <div class="bar-pill-segment"></div>
+                      <div class="bar-pill-segment"></div>
+                      <div class="bar-pill-segment"></div>
+                    </div>
+                    <span class="bar-week-label">W1</span>
+                  </div>
+                  <!-- W2 -->
+                  <div class="pipeline-bar-col">
+                    <div class="stacked-pills">
+                      <div class="bar-pill-segment"></div>
+                      <div class="bar-pill-segment"></div>
+                      <div class="bar-pill-segment"></div>
+                      <div class="bar-pill-segment"></div>
+                    </div>
+                    <span class="bar-week-label">W2</span>
+                  </div>
+                  <!-- W3 -->
+                  <div class="pipeline-bar-col">
+                    <div class="stacked-pills">
+                      <div class="bar-pill-segment"></div>
+                      <div class="bar-pill-segment"></div>
+                      <div class="bar-pill-segment"></div>
+                    </div>
+                    <span class="bar-week-label">W3</span>
+                  </div>
+                  <!-- W4 -->
+                  <div class="pipeline-bar-col">
+                    <div class="stacked-pills">
+                      <div class="bar-pill-segment"></div>
+                      <div class="bar-pill-segment"></div>
+                      <div class="bar-pill-segment"></div>
+                      <div class="bar-pill-segment"></div>
+                      <div class="bar-pill-segment"></div>
+                    </div>
+                    <span class="bar-week-label">W4</span>
+                  </div>
+                  <!-- W5 -->
+                  <div class="pipeline-bar-col">
+                    <div class="stacked-pills">
+                      <div class="bar-pill-segment"></div>
+                      <div class="bar-pill-segment"></div>
+                      <div class="bar-pill-segment"></div>
+                      <div class="bar-pill-segment"></div>
+                    </div>
+                    <span class="bar-week-label">W5</span>
+                  </div>
+                  <!-- W6 (Purple Peak) -->
+                  <div class="pipeline-bar-col">
+                    <div class="stacked-pills">
+                      <div class="bar-pill-segment active-purple"></div>
+                      <div class="bar-pill-segment active-purple"></div>
+                      <div class="bar-pill-segment active-purple"></div>
+                      <div class="bar-pill-segment active-purple"></div>
+                      <div class="bar-pill-segment active-purple"></div>
+                      <div class="bar-pill-segment active-purple"></div>
+                      <div class="bar-pill-segment active-purple"></div>
+                      <div class="bar-pill-segment active-purple"></div>
+                    </div>
+                    <span class="bar-week-label">W6</span>
+                  </div>
+                  <!-- W7 (Purple Peak) -->
+                  <div class="pipeline-bar-col">
+                    <div class="stacked-pills">
+                      <div class="bar-pill-segment active-purple"></div>
+                      <div class="bar-pill-segment active-purple"></div>
+                      <div class="bar-pill-segment active-purple"></div>
+                      <div class="bar-pill-segment active-purple"></div>
+                      <div class="bar-pill-segment active-purple"></div>
+                      <div class="bar-pill-segment active-purple"></div>
+                      <div class="bar-pill-segment active-purple"></div>
+                      <div class="bar-pill-segment active-purple"></div>
+                      <div class="bar-pill-segment active-purple"></div>
+                    </div>
+                    <span class="bar-week-label">W7</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROW 3: BOTTOM SECTION (TEAM TABLE + AI INSIGHT) -->
+          <div class="bottom-grid fade-up-3">
+            
+            <!-- Left: Team Performance Table -->
+            <div class="team-card">
+              <div class="team-card-header">
+                <div class="team-header-left">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                  <span>Team Performance</span>
+                </div>
+                <div class="team-actions">
+                  <button class="btn-pill-subtle" onclick="triggerToast('Sorting options')">
+                    Sort ⇅
+                  </button>
+                  <button class="btn-pill-subtle" onclick="triggerToast('Filtering team list')">
+                    Filter ⇕
+                  </button>
+                </div>
+              </div>
+
+              <table class="team-table">
+                <thead>
+                  <tr>
+                    <th>Team Member</th>
+                    <th>Assigned Leads</th>
+                    <th>Conversion Rate</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Row 1: Sarah Miller -->
+                  <tr>
+                    <td>
+                      <div class="member-cell">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80" alt="Sarah Miller" class="member-avatar">
+                        <div class="member-details">
+                          <span class="member-name">Sarah Miller</span>
+                          <span class="member-role">Senior SDR</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="value-cell">32 Leads</td>
+                    <td class="value-cell">22% Conversion</td>
+                    <td>
+                      <span class="status-badge-active">Active</span>
+                    </td>
+                  </tr>
+
+                  <!-- Row 2: David Kim -->
+                  <tr>
+                    <td>
+                      <div class="member-cell">
+                        <input type="checkbox" checked class="member-checkbox">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" alt="David Kim" class="member-avatar">
+                        <div class="member-details">
+                          <span class="member-name">David Kim</span>
+                          <span class="member-role">Sales Specialist</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="value-cell">28 Leads</td>
+                    <td class="value-cell">19% Conversion</td>
+                    <td>
+                      <span class="status-badge-active">Active</span>
+                    </td>
+                  </tr>
+
+                  <!-- Row 3: Lisa Chen -->
+                  <tr>
+                    <td>
+                      <div class="member-cell">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&auto=format&fit=crop&q=80" alt="Lisa Chen" class="member-avatar">
+                        <div class="member-details">
+                          <span class="member-name">Lisa Chen</span>
+                          <span class="member-role">Account Executive</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="value-cell">25 Leads</td>
+                    <td class="value-cell">16% Conversion</td>
+                    <td>
+                      <span class="status-badge-active">Active</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Right: AI Insight Widget -->
+            <div class="ai-insight-card">
+              <div class="ai-card-header">
+                <div class="ai-card-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/>
+                  </svg>
+                  <span>AI Insight</span>
+                </div>
+                <button class="btn-pill-subtle" style="padding: 4px 8px; border-radius: 6px;">⋮</button>
+              </div>
+
+              <!-- Glowing 3D AI Sphere -->
+              <div class="ai-orb-container">
+                <div class="ai-orb"></div>
+              </div>
+
+              <div class="ai-greeting-title">Good morning, Michael</div>
+              <div class="ai-greeting-desc">
+                Lead Opportunities & Insights.<br>
+                How can I help you?
+              </div>
+
+              <!-- Quick Action Chips -->
+              <div class="ai-chips-list">
+                <div class="ai-chip" onclick="handleChipClick('Generate personalized pitches')">Generate personalized pitches</div>
+                <div class="ai-chip" onclick="handleChipClick('Inactive accounts')">Inactive accounts</div>
+                <div class="ai-chip" onclick="handleChipClick('Find leads ready')">Find leads ready</div>
+              </div>
+
+              <!-- Bottom AI Input Pill -->
+              <div class="ai-input-pill">
+                <span class="ai-input-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                  </svg>
+                </span>
+                <input type="text" id="aiInput" class="ai-input-text" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter') sendAiMessage()">
+                <span class="ai-input-icon" title="Voice Input" onclick="triggerToast('Voice input listening...')">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                  </svg>
+                </span>
+                <button class="ai-send-btn" onclick="sendAiMessage()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="19" x2="12" y2="5"></line>
+                    <polyline points="5 12 12 5 19 12"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Interactive Demo Notification Toast -->
+  <div id="demoToast" class="demo-toast">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+    </svg>
+    <span id="toastMessage">Success</span>
+  </div>
+
+  <!-- Dynamic Smooth Tab Transition Script -->
+  <script>
+    // Tab switching with slow-motion dynamic transition
+    const navItems = document.querySelectorAll('.nav-item');
+    const container = document.getElementById('dynamicViewContainer');
+    const pageTitle = document.getElementById('pageTitle');
+    const pageSubtitle = document.getElementById('pageSubtitle');
+
+    const tabData = {
+      dashboard: {
+        title: "Dashboard",
+        subtitle: "Good morning, Totok! Here's what's happening with your sales today."
+      },
+      leads: {
+        title: "Leads Management",
+        subtitle: "You currently have 248 active leads pipeline with 42 recently converted."
+      },
+      pipeline: {
+        title: "Deals & Pipeline",
+        subtitle: "Total pipeline value is $184,500. Deals velocity is +24% vs last week."
+      },
+      team: {
+        title: "Team Performance",
+        subtitle: "Overview of SDRs, Sales Specialists and Account Executives conversion rates."
+      },
+      task: {
+        title: "Tasks & Schedules",
+        subtitle: "Here are all follow-ups, calls, and email tasks assigned for today."
+      },
+      notification: {
+        title: "Notifications & Alerts",
+        subtitle: "You have 3 unread priority updates from your AI sales copilot."
+      },
+      setting: {
+        title: "Workspace Settings",
+        subtitle: "Configure AI sales models, integrations, team permissions, and alerts."
+      },
+      help: {
+        title: "Help & Support Center",
+        subtitle: "Find answers, video walkthroughs, and chat directly with sales engineers."
+      }
+    };
+
+    navItems.forEach(item => {
+      item.addEventListener('click', function() {
+        const tabKey = this.getAttribute('data-tab');
+        if (!tabKey) return;
+
+        // Active state
+        navItems.forEach(i => i.classList.remove('active'));
+        this.classList.add('active');
+
+        // Dynamic Slow Motion Animation Out -> In
+        container.classList.remove('animating-in');
+        container.classList.add('animating-out');
+
+        setTimeout(() => {
+          // Update texts
+          const data = tabData[tabKey] || { title: tabKey, subtitle: 'Overview' };
+          pageTitle.textContent = data.title;
+          pageSubtitle.textContent = data.subtitle;
+
+          // Re-trigger counter animations
+          reanimateCounters();
+
+          // Smooth Slow Motion Slide in
+          container.classList.remove('animating-out');
+          container.classList.add('animating-in');
+        }, 320);
+      });
+    });
+
+    // Count-up animation
+    function reanimateCounters() {
+      document.querySelectorAll('.count-up').forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        let count = 0;
+        const duration = 800; // ms
+        const stepTime = 25;
+        const totalSteps = duration / stepTime;
+        const increment = target / totalSteps;
+
+        const timer = setInterval(() => {
+          count += increment;
+          if (count >= target) {
+            counter.textContent = target;
+            clearInterval(timer);
+          } else {
+            counter.textContent = Math.floor(count);
+          }
+        }, stepTime);
+      });
+    }
+
+    // AI Insight interactive chips & messages
+    function handleChipClick(promptText) {
+      const input = document.getElementById('aiInput');
+      input.value = promptText;
+      triggerToast(`AI selected prompt: "${promptText}"`);
+    }
+
+    function sendAiMessage() {
+      const input = document.getElementById('aiInput');
+      const val = input.value.trim();
+      if (!val) return;
+      triggerToast(`AI Thinking: "${val}"`);
+      input.value = '';
+    }
+
+    // Toast notification helper
+    let toastTimeout;
+    function triggerToast(msg) {
+      const toast = document.getElementById('demoToast');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2600);
+    }
+
+    // Run counter on load
+    window.addEventListener('DOMContentLoaded', () => {
+      reanimateCounters();
+    });
+  </script>
+</body>
+</html>
