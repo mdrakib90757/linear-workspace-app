@@ -65,7 +65,7 @@
       box-shadow: var(--shadow-outer);
       display: flex;
       overflow: hidden;
-      min-height: 860px;
+      min-height: 870px;
       position: relative;
     }
 
@@ -295,7 +295,7 @@
       border-bottom: 1px solid var(--border-color);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 100;
     }
 
     .search-box {
@@ -410,45 +410,49 @@
     /* Content Area */
     .content-area {
       padding: 28px 36px 36px 36px;
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
       position: relative;
+      flex: 1;
     }
 
-    /* Dynamic View Transition Container */
-    .view-content {
-      display: flex;
+    /* ============================================================
+       MULTI-PAGE TAB SYSTEM & STAGGERED SLOW-MOTION ANIMATION
+       ============================================================ */
+    .tab-page {
+      display: none;
       flex-direction: column;
       gap: 22px;
-      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      width: 100%;
     }
 
-    .view-content.animating-out {
+    .tab-page.active-page {
+      display: flex;
+    }
+
+    /* Smooth slow-motion staggered entrance for each card */
+    .stagger-card {
       opacity: 0;
-      transform: translateY(16px) scale(0.99);
+      transform: translateY(24px) scale(0.985);
+      animation: cardStaggerIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: opacity, transform;
     }
 
-    .view-content.animating-in {
-      animation: viewSlideIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes viewSlideIn {
+    @keyframes cardStaggerIn {
       0% {
         opacity: 0;
-        transform: translateY(22px);
+        transform: translateY(24px) scale(0.985);
       }
       100% {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
 
-    /* Dashboard Header */
+    /* Header for each page */
     .dashboard-header {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
+      margin-bottom: 2px;
     }
 
     .header-text h1 {
@@ -462,6 +466,12 @@
     .header-text p {
       font-size: 13px;
       color: var(--text-muted);
+    }
+
+    .header-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .date-filter-btn {
@@ -485,8 +495,65 @@
       transform: translateY(-1px);
     }
 
+    .primary-pill-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(97, 85, 245, 0.3);
+      transition: var(--transition-fast);
+    }
+
+    .primary-pill-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Filter Chips Row */
+    .filter-chips-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .chip-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: #f1f4f9;
+      color: #555b6d;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .chip-item:hover {
+      background: #e6ebf3;
+      color: var(--text-main);
+    }
+
+    .chip-item.active {
+      background: var(--primary-light);
+      border-color: #c4b5fd;
+      color: var(--primary);
+    }
+
     /* ============================================================
-       ROW 1: STAT METRIC CARDS (4 CARDS)
+       STAT METRIC CARDS (4 CARDS GRID)
        ============================================================ */
     .stat-cards-grid {
       display: grid;
@@ -534,25 +601,10 @@
       font-size: 13px;
     }
 
-    .icon-purple {
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-
-    .icon-amber {
-      background: var(--accent-amber-bg);
-      color: var(--accent-amber);
-    }
-
-    .icon-blue {
-      background: var(--accent-blue-bg);
-      color: var(--accent-blue);
-    }
-
-    .icon-green {
-      background: var(--accent-green-bg);
-      color: var(--accent-green);
-    }
+    .icon-purple { background: var(--primary-light); color: var(--primary); }
+    .icon-amber { background: var(--accent-amber-bg); color: var(--accent-amber); }
+    .icon-blue { background: var(--accent-blue-bg); color: var(--accent-blue); }
+    .icon-green { background: var(--accent-green-bg); color: var(--accent-green); }
 
     .stat-title {
       font-size: 13px;
@@ -594,7 +646,7 @@
     }
 
     /* ============================================================
-       ROW 2: CHARTS & OVERVIEW ROW (3 CARDS)
+       CHARTS & OVERVIEW ROW (3 CARDS)
        ============================================================ */
     .charts-grid {
       display: grid;
@@ -649,6 +701,28 @@
       background: #f0fdf4;
       padding: 2px 6px;
       border-radius: 4px;
+    }
+
+    .chart-card-action-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #f4f6fa;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #374151;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .chart-card-action-btn:hover {
+      background: #e9edf4;
+      color: var(--text-main);
+      transform: translate(1px, -1px);
     }
 
     /* Leads Overview - Stem / Bar Chart */
@@ -709,7 +783,6 @@
       border-radius: 50%;
     }
 
-    /* Active Highlighted Column for Tuesday */
     .stem-bar-col.active-stem .stem-line-container::before {
       content: '';
       position: absolute;
@@ -753,33 +826,13 @@
       100% { transform: translateY(-4px); }
     }
 
-    /* Conversion Rate - Donut Chart */
+    /* ============================================================
+       CONVERSION RATE - DONUT CHART (EXACT 1:1 PHOTO MATCH)
+       ============================================================ */
     .conversion-card {
       position: relative;
       display: flex;
       flex-direction: column;
-    }
-
-    .chart-card-action-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #f4f6fa;
-      border: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      color: #374151;
-      font-weight: 700;
-      cursor: pointer;
-      transition: var(--transition-fast);
-    }
-
-    .chart-card-action-btn:hover {
-      background: #e9edf4;
-      color: var(--text-main);
-      transform: translate(1px, -1px);
     }
 
     .donut-chart-container {
@@ -817,7 +870,6 @@
       transform-origin: 100px 100px;
     }
 
-    /* Floating Badges Over Slices */
     .donut-badge-box {
       position: absolute;
       display: flex;
@@ -882,7 +934,6 @@
       line-height: 1.15;
     }
 
-    /* Bottom Legend with Rounded Squares */
     .donut-legend-exact {
       display: flex;
       align-items: center;
@@ -975,7 +1026,7 @@
     }
 
     /* ============================================================
-       ROW 3: BOTTOM SECTION (TEAM TABLE + AI INSIGHT)
+       BOTTOM SECTION: TEAM TABLE + AI INSIGHT
        ============================================================ */
     .bottom-grid {
       display: grid;
@@ -983,7 +1034,6 @@
       gap: 18px;
     }
 
-    /* Team Performance Card */
     .team-card {
       background: #ffffff;
       border-radius: var(--radius-card);
@@ -1154,7 +1204,6 @@
       color: var(--primary);
     }
 
-    /* 3D Glowing Purple AI Sphere */
     .ai-orb-container {
       position: relative;
       width: 82px;
@@ -1218,7 +1267,6 @@
       margin-bottom: 14px;
     }
 
-    /* Prompt Suggestion Chips */
     .ai-chips-list {
       display: flex;
       flex-wrap: wrap;
@@ -1248,7 +1296,6 @@
       transform: translateY(-1px);
     }
 
-    /* AI Input Field */
     .ai-input-pill {
       width: 100%;
       background: #f8fafc;
@@ -1306,23 +1353,163 @@
       transform: scale(1.05);
     }
 
-    /* Staggered card animation classes */
-    .fade-up-1 { animation: cardEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
-    .fade-up-2 { animation: cardEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
-    .fade-up-3 { animation: cardEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.20s both; }
-
-    @keyframes cardEntrance {
-      0% {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    /* ============================================================
+       PIPELINE KANBAN STYLES
+       ============================================================ */
+    .pipeline-kanban-board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      align-items: flex-start;
     }
 
-    /* Demo notification toast */
+    .kanban-col {
+      background: #f8fafc;
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid #eaecf1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .kanban-col-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #edf0f5;
+    }
+
+    .kanban-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kanban-count-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .kanban-amount {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .deal-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid #eaecf1;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      cursor: pointer;
+      transition: var(--transition-fast);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .deal-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+      border-color: #cbd5e1;
+    }
+
+    .deal-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .deal-company {
+      font-size: 13px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .deal-value {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .deal-card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .deal-rep {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .deal-rep-avatar {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+    }
+
+    /* ============================================================
+       LEADS & TEAM GRID STYLES
+       ============================================================ */
+    .team-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .member-perf-card {
+      background: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 20px;
+      border: 1px solid var(--border-card);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: var(--transition-fast);
+    }
+
+    .member-perf-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.05);
+    }
+
+    .member-perf-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: #f1f4f9;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: var(--primary);
+      transition: width 1s ease;
+    }
+
+    /* Toast Notification */
     .demo-toast {
       position: fixed;
       bottom: 24px;
@@ -1535,16 +1722,19 @@
 
       <!-- Main Dynamic Content Container -->
       <section class="content-area">
-        
-        <div id="dynamicViewContainer" class="view-content animating-in">
 
-          <!-- Dashboard Header -->
-          <div class="dashboard-header fade-up-1">
+        <!-- ========================================================
+             VIEW 1: DASHBOARD (EXACT SCREENSHOT MATCH)
+             ======================================================== -->
+        <div id="view-dashboard" class="tab-page active-page">
+          
+          <!-- Header -->
+          <div class="dashboard-header stagger-card">
             <div class="header-text">
-              <h1 id="pageTitle">Dashboard</h1>
-              <p id="pageSubtitle">Good morning, Totok! Here's what's happening with your sales today.</p>
+              <h1>Dashboard</h1>
+              <p>Good morning, Totok! Here's what's happening with your sales today.</p>
             </div>
-            <button class="date-filter-btn" onclick="triggerToast('Date range selector opened')">
+            <button class="date-filter-btn" onclick="triggerToast('Date range: Last 7 days')">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                 <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -1558,10 +1748,9 @@
             </button>
           </div>
 
-          <!-- ROW 1: 4 STAT METRIC CARDS -->
-          <div class="stat-cards-grid fade-up-1">
-            <!-- Card 1 -->
-            <div class="stat-card">
+          <!-- 4 Stat Metric Cards (Cascade 1-by-1 in slow motion) -->
+          <div class="stat-cards-grid">
+            <div class="stat-card stagger-card">
               <div class="stat-card-top">
                 <div class="stat-icon-title">
                   <div class="stat-icon-wrap icon-purple">
@@ -1581,8 +1770,7 @@
               </div>
             </div>
 
-            <!-- Card 2 -->
-            <div class="stat-card">
+            <div class="stat-card stagger-card">
               <div class="stat-card-top">
                 <div class="stat-icon-title">
                   <div class="stat-icon-wrap icon-amber">
@@ -1601,8 +1789,7 @@
               </div>
             </div>
 
-            <!-- Card 3 -->
-            <div class="stat-card">
+            <div class="stat-card stagger-card">
               <div class="stat-card-top">
                 <div class="stat-icon-title">
                   <div class="stat-icon-wrap icon-blue">
@@ -1622,8 +1809,7 @@
               </div>
             </div>
 
-            <!-- Card 4 -->
-            <div class="stat-card">
+            <div class="stat-card stagger-card">
               <div class="stat-card-top">
                 <div class="stat-icon-title">
                   <div class="stat-icon-wrap icon-green">
@@ -1644,17 +1830,16 @@
             </div>
           </div>
 
-          <!-- ROW 2: 3 ANALYTICS CHARTS -->
-          <div class="charts-grid fade-up-2">
+          <!-- 3 Analytics Charts -->
+          <div class="charts-grid">
             <!-- Chart 1: Leads Overview -->
-            <div class="chart-card">
+            <div class="chart-card stagger-card">
               <div class="chart-card-header">
                 <span class="chart-card-title">Leads Overview</span>
                 <span class="stat-arrow">↗</span>
               </div>
               <div class="chart-big-number">248</div>
               <div class="leads-chart-wrapper">
-                <!-- Sunday -->
                 <div class="stem-bar-col">
                   <div class="stem-line-container">
                     <div class="stem-dot"></div>
@@ -1662,7 +1847,6 @@
                   </div>
                   <span class="stem-label">S</span>
                 </div>
-                <!-- Monday -->
                 <div class="stem-bar-col">
                   <div class="stem-line-container">
                     <div class="stem-dot"></div>
@@ -1679,7 +1863,6 @@
                   </div>
                   <span class="stem-label">T</span>
                 </div>
-                <!-- Wednesday -->
                 <div class="stem-bar-col">
                   <div class="stem-line-container">
                     <div class="stem-dot"></div>
@@ -1687,7 +1870,6 @@
                   </div>
                   <span class="stem-label">W</span>
                 </div>
-                <!-- Thursday -->
                 <div class="stem-bar-col">
                   <div class="stem-line-container">
                     <div class="stem-dot"></div>
@@ -1695,7 +1877,6 @@
                   </div>
                   <span class="stem-label">T</span>
                 </div>
-                <!-- Friday -->
                 <div class="stem-bar-col">
                   <div class="stem-line-container">
                     <div class="stem-dot"></div>
@@ -1703,7 +1884,6 @@
                   </div>
                   <span class="stem-label">F</span>
                 </div>
-                <!-- Saturday -->
                 <div class="stem-bar-col">
                   <div class="stem-line-container">
                     <div class="stem-dot"></div>
@@ -1714,71 +1894,48 @@
               </div>
             </div>
 
-            <!-- Chart 2: Conversion Rate Donut -->
-            <div class="chart-card conversion-card">
+            <!-- Chart 2: Conversion Rate Donut (Photo-matched) -->
+            <div class="chart-card conversion-card stagger-card">
               <div class="chart-card-header">
                 <span class="chart-card-title">Conversion Rate</span>
-                <button class="chart-card-action-btn" title="View details" onclick="triggerToast('Conversion Rate details')">↗</button>
+                <button class="chart-card-action-btn" title="View details" onclick="triggerToast('Conversion Rate breakdown')">↗</button>
               </div>
               <div class="donut-chart-container">
                 <div class="donut-svg-wrapper">
                   <svg class="donut-svg-exact" viewBox="0 0 200 200">
-                    <!-- Outer Concentric Dashed Orbit Ring -->
                     <circle cx="100" cy="100" r="74" fill="none" stroke="#e5e9f0" stroke-width="1.5" stroke-dasharray="3.5 3.5" opacity="0.9" />
-
-                    <!-- Slices with Small Central Hole: Center=(100,100), Outer R=56, Inner r=18 -->
-                    <!-- 1. Purple Slice ("In Progress" ~65%, from 12 o'clock clockwise to ~7:48 o'clock) -->
+                    <!-- Purple Slice (In Progress 65%) -->
                     <path class="donut-slice" d="M 100 44 A 56 56 0 1 1 54.7 132.9 L 85.44 110.58 A 18 18 0 1 0 100 82 Z" fill="#6d48ff" />
-
-                    <!-- 2. Dark Charcoal Slice ("Lost" ~22%, from ~7:48 o'clock to ~10:26 o'clock) -->
+                    <!-- Dark Charcoal Slice (Lost 22%) -->
                     <path class="donut-slice" d="M 54.7 132.9 A 56 56 0 0 1 59.18 61.67 L 86.88 87.68 A 18 18 0 0 0 85.44 110.58 Z" fill="#2d3139" />
-
-                    <!-- 3. Vibrant Green Slice ("Wins" ~13%, from ~10:26 o'clock to 12 o'clock) -->
+                    <!-- Vibrant Green Slice (Wins 13%) -->
                     <path class="donut-slice" d="M 59.18 61.67 A 56 56 0 0 1 100 44 L 100 82 A 18 18 0 0 0 86.88 87.68 Z" fill="#2bd84d" />
-
-                    <!-- Center Crisp White Hole -->
                     <circle cx="100" cy="100" r="17.5" fill="#ffffff" />
                   </svg>
 
-                  <!-- Floating Badge 1: 13% Wins (Top-Left) -->
                   <div class="donut-badge-box badge-wins">
                     <span class="badge-value-primary">13%</span>
                     <span class="badge-sub-label">Wins</span>
                   </div>
-
-                  <!-- Floating Badge 2: 23% Lost (Mid-Left) -->
                   <div class="donut-badge-box badge-lost">
                     <span class="badge-value-primary">23%</span>
                     <span class="badge-sub-label">Lost</span>
                   </div>
-
-                  <!-- Floating Badge 3: 65% In Progress (Right Side with Frosted Glass & Purple Gradient) -->
                   <div class="donut-badge-box badge-in-progress">
                     <span class="badge-value-primary">65% In</span>
                     <span class="badge-sub-label">Progress</span>
                   </div>
                 </div>
               </div>
-
-              <!-- Bottom Legend (Exact Match with Square Bullets) -->
               <div class="donut-legend-exact">
-                <div class="legend-exact-item">
-                  <span class="legend-square square-won"></span>
-                  <span>Won</span>
-                </div>
-                <div class="legend-exact-item">
-                  <span class="legend-square square-lost"></span>
-                  <span>Lost</span>
-                </div>
-                <div class="legend-exact-item">
-                  <span class="legend-square square-progress"></span>
-                  <span>In Progress</span>
-                </div>
+                <div class="legend-exact-item"><span class="legend-square square-won"></span><span>Won</span></div>
+                <div class="legend-exact-item"><span class="legend-square square-lost"></span><span>Lost</span></div>
+                <div class="legend-exact-item"><span class="legend-square square-progress"></span><span>In Progress</span></div>
               </div>
             </div>
 
             <!-- Chart 3: Pipeline Value Weekly Bars -->
-            <div class="chart-card">
+            <div class="chart-card stagger-card">
               <div class="chart-card-header">
                 <span class="chart-card-title">Pipeline Value</span>
                 <span class="stat-arrow">↗</span>
@@ -1795,7 +1952,6 @@
                   <span>0</span>
                 </div>
                 <div class="bars-container">
-                  <!-- W1 -->
                   <div class="pipeline-bar-col">
                     <div class="stacked-pills">
                       <div class="bar-pill-segment"></div>
@@ -1804,7 +1960,6 @@
                     </div>
                     <span class="bar-week-label">W1</span>
                   </div>
-                  <!-- W2 -->
                   <div class="pipeline-bar-col">
                     <div class="stacked-pills">
                       <div class="bar-pill-segment"></div>
@@ -1814,7 +1969,6 @@
                     </div>
                     <span class="bar-week-label">W2</span>
                   </div>
-                  <!-- W3 -->
                   <div class="pipeline-bar-col">
                     <div class="stacked-pills">
                       <div class="bar-pill-segment"></div>
@@ -1823,7 +1977,6 @@
                     </div>
                     <span class="bar-week-label">W3</span>
                   </div>
-                  <!-- W4 -->
                   <div class="pipeline-bar-col">
                     <div class="stacked-pills">
                       <div class="bar-pill-segment"></div>
@@ -1834,7 +1987,6 @@
                     </div>
                     <span class="bar-week-label">W4</span>
                   </div>
-                  <!-- W5 -->
                   <div class="pipeline-bar-col">
                     <div class="stacked-pills">
                       <div class="bar-pill-segment"></div>
@@ -1844,7 +1996,6 @@
                     </div>
                     <span class="bar-week-label">W5</span>
                   </div>
-                  <!-- W6 (Purple Peak) -->
                   <div class="pipeline-bar-col">
                     <div class="stacked-pills">
                       <div class="bar-pill-segment active-purple"></div>
@@ -1858,7 +2009,6 @@
                     </div>
                     <span class="bar-week-label">W6</span>
                   </div>
-                  <!-- W7 (Purple Peak) -->
                   <div class="pipeline-bar-col">
                     <div class="stacked-pills">
                       <div class="bar-pill-segment active-purple"></div>
@@ -1878,11 +2028,9 @@
             </div>
           </div>
 
-          <!-- ROW 3: BOTTOM SECTION (TEAM TABLE + AI INSIGHT) -->
-          <div class="bottom-grid fade-up-3">
-            
-            <!-- Left: Team Performance Table -->
-            <div class="team-card">
+          <!-- Bottom Row: Team Performance + AI Insight -->
+          <div class="bottom-grid">
+            <div class="team-card stagger-card">
               <div class="team-card-header">
                 <div class="team-header-left">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1894,12 +2042,8 @@
                   <span>Team Performance</span>
                 </div>
                 <div class="team-actions">
-                  <button class="btn-pill-subtle" onclick="triggerToast('Sorting options')">
-                    Sort ⇅
-                  </button>
-                  <button class="btn-pill-subtle" onclick="triggerToast('Filtering team list')">
-                    Filter ⇕
-                  </button>
+                  <button class="btn-pill-subtle" onclick="triggerToast('Sorting team list')">Sort ⇅</button>
+                  <button class="btn-pill-subtle" onclick="triggerToast('Filtering team list')">Filter ⇕</button>
                 </div>
               </div>
 
@@ -1913,7 +2057,6 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <!-- Row 1: Sarah Miller -->
                   <tr>
                     <td>
                       <div class="member-cell">
@@ -1926,12 +2069,8 @@
                     </td>
                     <td class="value-cell">32 Leads</td>
                     <td class="value-cell">22% Conversion</td>
-                    <td>
-                      <span class="status-badge-active">Active</span>
-                    </td>
+                    <td><span class="status-badge-active">Active</span></td>
                   </tr>
-
-                  <!-- Row 2: David Kim -->
                   <tr>
                     <td>
                       <div class="member-cell">
@@ -1945,12 +2084,8 @@
                     </td>
                     <td class="value-cell">28 Leads</td>
                     <td class="value-cell">19% Conversion</td>
-                    <td>
-                      <span class="status-badge-active">Active</span>
-                    </td>
+                    <td><span class="status-badge-active">Active</span></td>
                   </tr>
-
-                  <!-- Row 3: Lisa Chen -->
                   <tr>
                     <td>
                       <div class="member-cell">
@@ -1963,16 +2098,13 @@
                     </td>
                     <td class="value-cell">25 Leads</td>
                     <td class="value-cell">16% Conversion</td>
-                    <td>
-                      <span class="status-badge-active">Active</span>
-                    </td>
+                    <td><span class="status-badge-active">Active</span></td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <!-- Right: AI Insight Widget -->
-            <div class="ai-insight-card">
+            <div class="ai-insight-card stagger-card">
               <div class="ai-card-header">
                 <div class="ai-card-title">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -1983,7 +2115,6 @@
                 <button class="btn-pill-subtle" style="padding: 4px 8px; border-radius: 6px;">⋮</button>
               </div>
 
-              <!-- Glowing 3D AI Sphere -->
               <div class="ai-orb-container">
                 <div class="ai-orb"></div>
               </div>
@@ -1994,14 +2125,12 @@
                 How can I help you?
               </div>
 
-              <!-- Quick Action Chips -->
               <div class="ai-chips-list">
                 <div class="ai-chip" onclick="handleChipClick('Generate personalized pitches')">Generate personalized pitches</div>
                 <div class="ai-chip" onclick="handleChipClick('Inactive accounts')">Inactive accounts</div>
                 <div class="ai-chip" onclick="handleChipClick('Find leads ready')">Find leads ready</div>
               </div>
 
-              <!-- Bottom AI Input Pill -->
               <div class="ai-input-pill">
                 <span class="ai-input-icon">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -2025,9 +2154,729 @@
                 </button>
               </div>
             </div>
-
           </div>
 
+        </div>
+
+        <!-- ========================================================
+             VIEW 2: LEADS (DEDICATED FULL VIEW)
+             ======================================================== -->
+        <div id="view-leads" class="tab-page">
+          
+          <div class="dashboard-header stagger-card">
+            <div class="header-text">
+              <h1>Leads Management</h1>
+              <p>Track, qualify, and convert your 248 active leads with AI intent scoring.</p>
+            </div>
+            <div class="header-actions-row">
+              <button class="primary-pill-btn" onclick="triggerToast('Creating new lead...')">+ Add New Lead</button>
+            </div>
+          </div>
+
+          <!-- Filter chips -->
+          <div class="filter-chips-bar stagger-card">
+            <span class="chip-item active">All Leads (248)</span>
+            <span class="chip-item">High Intent 🔥 (42)</span>
+            <span class="chip-item">Qualified (86)</span>
+            <span class="chip-item">Negotiation (34)</span>
+            <span class="chip-item">Unassigned (12)</span>
+          </div>
+
+          <!-- 4 Stat Metric Cards -->
+          <div class="stat-cards-grid">
+            <div class="stat-card stagger-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-title">
+                  <div class="stat-icon-wrap icon-purple">👤</div>
+                  <span class="stat-title">Active Leads</span>
+                </div>
+                <span class="stat-arrow">↗</span>
+              </div>
+              <div class="stat-value count-up" data-target="248">248</div>
+              <div class="stat-trend"><span>+14%</span><span style="color:#6b7280;">VS Last Week</span></div>
+            </div>
+
+            <div class="stat-card stagger-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-title">
+                  <div class="stat-icon-wrap icon-amber">🔥</div>
+                  <span class="stat-title">High Intent</span>
+                </div>
+                <span class="stat-arrow">↗</span>
+              </div>
+              <div class="stat-value count-up" data-target="42">42</div>
+              <div class="stat-trend"><span>Score 90+</span></div>
+            </div>
+
+            <div class="stat-card stagger-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-title">
+                  <div class="stat-icon-wrap icon-blue">⚡</div>
+                  <span class="stat-title">Avg Response</span>
+                </div>
+                <span class="stat-arrow">↗</span>
+              </div>
+              <div class="stat-value">4.2m</div>
+              <div class="stat-trend"><span>-35% with AI</span></div>
+            </div>
+
+            <div class="stat-card stagger-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-title">
+                  <div class="stat-icon-wrap icon-green">🎯</div>
+                  <span class="stat-title">Qualified Rate</span>
+                </div>
+                <span class="stat-arrow">↗</span>
+              </div>
+              <div class="stat-value">38.4%</div>
+              <div class="stat-trend"><span>+5.2%</span></div>
+            </div>
+          </div>
+
+          <!-- Leads Data Table Card -->
+          <div class="team-card stagger-card">
+            <div class="team-card-header">
+              <div class="team-header-left">
+                <span>Recent High-Intent Leads</span>
+              </div>
+              <div class="team-actions">
+                <button class="btn-pill-subtle" onclick="triggerToast('Exporting leads')">Export CSV</button>
+                <button class="btn-pill-subtle" onclick="triggerToast('Filtering table')">Filter ⇕</button>
+              </div>
+            </div>
+
+            <table class="team-table">
+              <thead>
+                <tr>
+                  <th>Lead & Company</th>
+                  <th>Deal Potential</th>
+                  <th>AI Intent Score</th>
+                  <th>Assigned SDR</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="member-cell">
+                      <div style="width:34px; height:34px; border-radius:10px; background:#e0e7ff; color:#4338ca; display:flex; align-items:center; justify-content:center; font-weight:700;">AC</div>
+                      <div class="member-details">
+                        <span class="member-name">Alex Cooper</span>
+                        <span class="member-role">Acme Cloud Corp</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="value-cell">$48,000 / yr</td>
+                  <td><span style="background:#dcfce7; color:#15803d; font-weight:700; padding:3px 8px; border-radius:6px; font-size:11px;">96/100 (Very High)</span></td>
+                  <td class="value-cell">Sarah Miller</td>
+                  <td><button class="btn-pill-subtle" style="color:var(--primary);" onclick="triggerToast('Generating pitch for Acme Cloud')">AI Pitch ✨</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="member-cell">
+                      <div style="width:34px; height:34px; border-radius:10px; background:#fef3c7; color:#b45309; display:flex; align-items:center; justify-content:center; font-weight:700;">NX</div>
+                      <div class="member-details">
+                        <span class="member-name">Elena Rostova</span>
+                        <span class="member-role">Nexus FinTech</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="value-cell">$32,500 / yr</td>
+                  <td><span style="background:#dcfce7; color:#15803d; font-weight:700; padding:3px 8px; border-radius:6px; font-size:11px;">91/100 (High)</span></td>
+                  <td class="value-cell">David Kim</td>
+                  <td><button class="btn-pill-subtle" style="color:var(--primary);" onclick="triggerToast('Generating pitch for Nexus FinTech')">AI Pitch ✨</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="member-cell">
+                      <div style="width:34px; height:34px; border-radius:10px; background:#ede9fe; color:#6d28d9; display:flex; align-items:center; justify-content:center; font-weight:700;">ST</div>
+                      <div class="member-details">
+                        <span class="member-name">Marcus Sterling</span>
+                        <span class="member-role">Starlight Media</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="value-cell">$64,000 / yr</td>
+                  <td><span style="background:#e0e7ff; color:#4338ca; font-weight:700; padding:3px 8px; border-radius:6px; font-size:11px;">84/100 (Medium)</span></td>
+                  <td class="value-cell">Lisa Chen</td>
+                  <td><button class="btn-pill-subtle" style="color:var(--primary);" onclick="triggerToast('Generating pitch for Starlight Media')">AI Pitch ✨</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <!-- ========================================================
+             VIEW 3: PIPELINE (KANBAN DEALS VIEW)
+             ======================================================== -->
+        <div id="view-pipeline" class="tab-page">
+          
+          <div class="dashboard-header stagger-card">
+            <div class="header-text">
+              <h1>Sales Pipeline & Deals</h1>
+              <p>Total pipeline worth $184,500 across 4 conversion stages with 65.2% win rate.</p>
+            </div>
+            <div class="header-actions-row">
+              <button class="date-filter-btn" onclick="triggerToast('Filter pipeline stages')">All Stages ▾</button>
+              <button class="primary-pill-btn" onclick="triggerToast('New Deal created')">+ Add Deal</button>
+            </div>
+          </div>
+
+          <!-- 4 Stat Metric Cards -->
+          <div class="stat-cards-grid">
+            <div class="stat-card stagger-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-title">
+                  <div class="stat-icon-wrap icon-blue">$</div>
+                  <span class="stat-title">Pipeline Value</span>
+                </div>
+                <span class="stat-arrow">↗</span>
+              </div>
+              <div class="stat-value count-currency" data-target="184500">$184,500</div>
+              <div class="stat-trend"><span>+24%</span><span style="color:#6b7280;">VS Last Week</span></div>
+            </div>
+
+            <div class="stat-card stagger-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-title">
+                  <div class="stat-icon-wrap icon-purple">📈</div>
+                  <span class="stat-title">Weighted Forecast</span>
+                </div>
+                <span class="stat-arrow">↗</span>
+              </div>
+              <div class="stat-value count-currency" data-target="142800">$142,800</div>
+              <div class="stat-trend"><span>82% Confidence</span></div>
+            </div>
+
+            <div class="stat-card stagger-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-title">
+                  <div class="stat-icon-wrap icon-green">🏆</div>
+                  <span class="stat-title">Win Rate</span>
+                </div>
+                <span class="stat-arrow">↗</span>
+              </div>
+              <div class="stat-value">65.2%</div>
+              <div class="stat-trend"><span>+4.1%</span></div>
+            </div>
+
+            <div class="stat-card stagger-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-title">
+                  <div class="stat-icon-wrap icon-amber">⏱️</div>
+                  <span class="stat-title">Avg Sales Cycle</span>
+                </div>
+                <span class="stat-arrow">↗</span>
+              </div>
+              <div class="stat-value">18 Days</div>
+              <div class="stat-trend"><span>-4 Days Faster</span></div>
+            </div>
+          </div>
+
+          <!-- Pipeline Kanban Board -->
+          <div class="pipeline-kanban-board">
+            <!-- Stage 1 -->
+            <div class="kanban-col stagger-card">
+              <div class="kanban-col-header">
+                <div class="kanban-title">
+                  <span>Discovery</span>
+                  <span class="kanban-count-badge">6</span>
+                </div>
+                <span class="kanban-amount">$42.0k</span>
+              </div>
+              <div class="deal-card" onclick="triggerToast('Opening deal: Acme Corp')">
+                <div class="deal-card-top">
+                  <span class="deal-company">Acme Cloud</span>
+                  <span class="deal-value">$24,000</span>
+                </div>
+                <div class="deal-card-bottom">
+                  <div class="deal-rep">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80" class="deal-rep-avatar">
+                    <span>Sarah</span>
+                  </div>
+                  <span>4d in stage</span>
+                </div>
+              </div>
+              <div class="deal-card" onclick="triggerToast('Opening deal: HyperScale')">
+                <div class="deal-card-top">
+                  <span class="deal-company">HyperScale Inc</span>
+                  <span class="deal-value">$18,000</span>
+                </div>
+                <div class="deal-card-bottom">
+                  <div class="deal-rep">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" class="deal-rep-avatar">
+                    <span>David</span>
+                  </div>
+                  <span>2d in stage</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 2 -->
+            <div class="kanban-col stagger-card">
+              <div class="kanban-col-header">
+                <div class="kanban-title">
+                  <span>Demo Scheduled</span>
+                  <span class="kanban-count-badge">5</span>
+                </div>
+                <span class="kanban-amount">$58.5k</span>
+              </div>
+              <div class="deal-card" onclick="triggerToast('Opening deal: Finova AI')">
+                <div class="deal-card-top">
+                  <span class="deal-company">Finova AI</span>
+                  <span class="deal-value">$36,000</span>
+                </div>
+                <div class="deal-card-bottom">
+                  <div class="deal-rep">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&auto=format&fit=crop&q=80" class="deal-rep-avatar">
+                    <span>Lisa</span>
+                  </div>
+                  <span>1d in stage</span>
+                </div>
+              </div>
+              <div class="deal-card" onclick="triggerToast('Opening deal: Peak Systems')">
+                <div class="deal-card-top">
+                  <span class="deal-company">Peak Systems</span>
+                  <span class="deal-value">$22,500</span>
+                </div>
+                <div class="deal-card-bottom">
+                  <div class="deal-rep">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80" class="deal-rep-avatar">
+                    <span>Sarah</span>
+                  </div>
+                  <span>5d in stage</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 3 -->
+            <div class="kanban-col stagger-card">
+              <div class="kanban-col-header">
+                <div class="kanban-title">
+                  <span>Proposal Sent</span>
+                  <span class="kanban-count-badge">4</span>
+                </div>
+                <span class="kanban-amount">$52.0k</span>
+              </div>
+              <div class="deal-card" onclick="triggerToast('Opening deal: Delta Analytics')">
+                <div class="deal-card-top">
+                  <span class="deal-company">Delta Analytics</span>
+                  <span class="deal-value">$52,000</span>
+                </div>
+                <div class="deal-card-bottom">
+                  <div class="deal-rep">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" class="deal-rep-avatar">
+                    <span>David</span>
+                  </div>
+                  <span>3d in stage</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 4 -->
+            <div class="kanban-col stagger-card">
+              <div class="kanban-col-header">
+                <div class="kanban-title">
+                  <span>Closing</span>
+                  <span class="kanban-count-badge">3</span>
+                </div>
+                <span class="kanban-amount">$32.0k</span>
+              </div>
+              <div class="deal-card" onclick="triggerToast('Opening deal: Orbit Global')">
+                <div class="deal-card-top">
+                  <span class="deal-company">Orbit Global</span>
+                  <span class="deal-value">$32,000</span>
+                </div>
+                <div class="deal-card-bottom">
+                  <div class="deal-rep">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80" class="deal-rep-avatar">
+                    <span>Sarah</span>
+                  </div>
+                  <span>Ready to Sign ✍️</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ========================================================
+             VIEW 4: TEAM PERFORMANCE
+             ======================================================== -->
+        <div id="view-team" class="tab-page">
+          
+          <div class="dashboard-header stagger-card">
+            <div class="header-text">
+              <h1>Sales Team Performance</h1>
+              <p>Individual SDR metrics, quotas attainment and conversion leaderboards.</p>
+            </div>
+            <div class="header-actions-row">
+              <button class="primary-pill-btn" onclick="triggerToast('Inviting team member...')">+ Invite Member</button>
+            </div>
+          </div>
+
+          <!-- 4 Stat Metric Cards -->
+          <div class="stat-cards-grid">
+            <div class="stat-card stagger-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-title">
+                  <div class="stat-icon-wrap icon-purple">👥</div>
+                  <span class="stat-title">Active SDRs</span>
+                </div>
+                <span class="stat-arrow">↗</span>
+              </div>
+              <div class="stat-value">8 Reps</div>
+              <div class="stat-trend"><span>100% Active</span></div>
+            </div>
+
+            <div class="stat-card stagger-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-title">
+                  <div class="stat-icon-wrap icon-green">📊</div>
+                  <span class="stat-title">Team Quota</span>
+                </div>
+                <span class="stat-arrow">↗</span>
+              </div>
+              <div class="stat-value">112%</div>
+              <div class="stat-trend"><span>Ahead of Goal</span></div>
+            </div>
+
+            <div class="stat-card stagger-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-title">
+                  <div class="stat-icon-wrap icon-blue">💰</div>
+                  <span class="stat-title">Revenue Closed</span>
+                </div>
+                <span class="stat-arrow">↗</span>
+              </div>
+              <div class="stat-value count-currency" data-target="482000">$482,000</div>
+              <div class="stat-trend"><span>+32% QoQ</span></div>
+            </div>
+
+            <div class="stat-card stagger-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-title">
+                  <div class="stat-icon-wrap icon-amber">🌟</div>
+                  <span class="stat-title">Top Performer</span>
+                </div>
+                <span class="stat-arrow">↗</span>
+              </div>
+              <div class="stat-value" style="font-size:22px;">Sarah Miller</div>
+              <div class="stat-trend"><span>22% Conversion</span></div>
+            </div>
+          </div>
+
+          <!-- Team Performance Grid -->
+          <div class="team-cards-grid">
+            <!-- Sarah Miller -->
+            <div class="member-perf-card stagger-card">
+              <div class="member-perf-header">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80" class="member-avatar">
+                <div class="member-details">
+                  <span class="member-name">Sarah Miller</span>
+                  <span class="member-role">Senior SDR • Full-Time</span>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+                <span>Monthly Quota</span>
+                <span style="color:var(--primary);">124% Attained</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: 100%;"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; color:#64748b;">
+                <span>Assigned Leads: <b>32</b></span>
+                <span>Win Rate: <b>22%</b></span>
+              </div>
+            </div>
+
+            <!-- David Kim -->
+            <div class="member-perf-card stagger-card">
+              <div class="member-perf-header">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" class="member-avatar">
+                <div class="member-details">
+                  <span class="member-name">David Kim</span>
+                  <span class="member-role">Sales Specialist • Enterprise</span>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+                <span>Monthly Quota</span>
+                <span style="color:var(--primary);">108% Attained</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: 88%;"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; color:#64748b;">
+                <span>Assigned Leads: <b>28</b></span>
+                <span>Win Rate: <b>19%</b></span>
+              </div>
+            </div>
+
+            <!-- Lisa Chen -->
+            <div class="member-perf-card stagger-card">
+              <div class="member-perf-header">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&auto=format&fit=crop&q=80" class="member-avatar">
+                <div class="member-details">
+                  <span class="member-name">Lisa Chen</span>
+                  <span class="member-role">Account Executive • Mid-Market</span>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+                <span>Monthly Quota</span>
+                <span style="color:var(--primary);">96% Attained</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: 78%;"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; color:#64748b;">
+                <span>Assigned Leads: <b>25</b></span>
+                <span>Win Rate: <b>16%</b></span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ========================================================
+             VIEW 5: TASKS (DEDICATED FULL VIEW)
+             ======================================================== -->
+        <div id="view-task" class="tab-page">
+          
+          <div class="dashboard-header stagger-card">
+            <div class="header-text">
+              <h1>Tasks & Daily Agenda</h1>
+              <p>AI prioritized follow-ups, calls and demos scheduled for today.</p>
+            </div>
+            <div class="header-actions-row">
+              <button class="primary-pill-btn" onclick="triggerToast('New task scheduled')">+ New Task</button>
+            </div>
+          </div>
+
+          <!-- 4 Stat Metric Cards -->
+          <div class="stat-cards-grid">
+            <div class="stat-card stagger-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-title">
+                  <div class="stat-icon-wrap icon-purple">📅</div>
+                  <span class="stat-title">Due Today</span>
+                </div>
+                <span class="stat-arrow">↗</span>
+              </div>
+              <div class="stat-value">12 Tasks</div>
+              <div class="stat-trend"><span>4 High Priority</span></div>
+            </div>
+
+            <div class="stat-card stagger-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-title">
+                  <div class="stat-icon-wrap icon-amber">🤖</div>
+                  <span class="stat-title">AI Suggested</span>
+                </div>
+                <span class="stat-arrow">↗</span>
+              </div>
+              <div class="stat-value">6 Action Items</div>
+              <div class="stat-trend"><span>Auto Prepared</span></div>
+            </div>
+
+            <div class="stat-card stagger-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-title">
+                  <div class="stat-icon-wrap icon-blue">📞</div>
+                  <span class="stat-title">Scheduled Calls</span>
+                </div>
+                <span class="stat-arrow">↗</span>
+              </div>
+              <div class="stat-value">5 Meetings</div>
+              <div class="stat-trend"><span>Next at 2:00 PM</span></div>
+            </div>
+
+            <div class="stat-card stagger-card">
+              <div class="stat-card-top">
+                <div class="stat-icon-title">
+                  <div class="stat-icon-wrap icon-green">✅</div>
+                  <span class="stat-title">Completed Today</span>
+                </div>
+                <span class="stat-arrow">↗</span>
+              </div>
+              <div class="stat-value">8 Finished</div>
+              <div class="stat-trend"><span>+3 vs Yesterday</span></div>
+            </div>
+          </div>
+
+          <!-- Tasks List Card -->
+          <div class="team-card stagger-card">
+            <div class="team-card-header">
+              <div class="team-header-left">
+                <span>Today's Priority Agenda</span>
+              </div>
+              <div class="team-actions">
+                <button class="btn-pill-subtle" onclick="triggerToast('Filter tasks')">Filter ⇕</button>
+              </div>
+            </div>
+
+            <table class="team-table">
+              <thead>
+                <tr>
+                  <th>Task Title</th>
+                  <th>Target Account</th>
+                  <th>Due Time</th>
+                  <th>Priority</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                      <input type="checkbox" class="member-checkbox">
+                      <span style="font-weight:700;">Follow up on custom contract proposal</span>
+                    </div>
+                  </td>
+                  <td class="value-cell">Acme Cloud</td>
+                  <td class="value-cell">11:30 AM</td>
+                  <td><span style="background:#fee2e2; color:#b91c1c; font-weight:700; padding:3px 8px; border-radius:6px; font-size:11px;">Urgent</span></td>
+                  <td><button class="btn-pill-subtle" style="color:var(--primary);" onclick="triggerToast('Opening call script')">Launch Script 📞</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                      <input type="checkbox" class="member-checkbox">
+                      <span style="font-weight:700;">Demo presentation & security compliance review</span>
+                    </div>
+                  </td>
+                  <td class="value-cell">Nexus FinTech</td>
+                  <td class="value-cell">2:00 PM</td>
+                  <td><span style="background:#fef3c7; color:#b45309; font-weight:700; padding:3px 8px; border-radius:6px; font-size:11px;">High</span></td>
+                  <td><button class="btn-pill-subtle" style="color:var(--primary);" onclick="triggerToast('Meeting deck ready')">Join Meeting 💻</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                      <input type="checkbox" checked class="member-checkbox">
+                      <span style="font-weight:700; text-decoration:line-through; opacity:0.6;">Send AI-drafted pricing sheet</span>
+                    </div>
+                  </td>
+                  <td class="value-cell">Starlight Media</td>
+                  <td class="value-cell">Done at 9:15 AM</td>
+                  <td><span style="background:#dcfce7; color:#15803d; font-weight:700; padding:3px 8px; border-radius:6px; font-size:11px;">Completed</span></td>
+                  <td><button class="btn-pill-subtle" disabled style="opacity:0.5;">Completed</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <!-- ========================================================
+             VIEW 6: NOTIFICATIONS
+             ======================================================== -->
+        <div id="view-notification" class="tab-page">
+          <div class="dashboard-header stagger-card">
+            <div class="header-text">
+              <h1>Notifications & Live Intelligence</h1>
+              <p>You have 3 unread priority updates from your AI sales copilot.</p>
+            </div>
+            <button class="btn-pill-subtle" onclick="triggerToast('All notifications marked as read')">Mark all as read</button>
+          </div>
+
+          <div class="team-card stagger-card">
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div style="display:flex; align-items:flex-start; gap:14px; padding:12px; background:#f4f6fa; border-radius:14px;">
+                <div style="width:36px; height:36px; border-radius:10px; background:var(--primary); color:white; display:flex; align-items:center; justify-content:center; font-size:16px;">✦</div>
+                <div style="flex:1;">
+                  <div style="display:flex; justify-content:space-between; font-weight:700; font-size:13.5px; margin-bottom:3px;">
+                    <span>AI Detected Buying Signal: Acme Cloud Corp</span>
+                    <span style="font-size:11px; color:#6b7280; font-weight:500;">10m ago</span>
+                  </div>
+                  <p style="font-size:12.5px; color:#4b5563; line-height:1.4;">The VP of Engineering visited your pricing page 4 times in the past hour. AI generated a personalized re-engagement pitch ready for review.</p>
+                </div>
+              </div>
+
+              <div style="display:flex; align-items:flex-start; gap:14px; padding:12px; background:#f8fafc; border-radius:14px;">
+                <div style="width:36px; height:36px; border-radius:10px; background:#22c55e; color:white; display:flex; align-items:center; justify-content:center; font-size:16px;">🎉</div>
+                <div style="flex:1;">
+                  <div style="display:flex; justify-content:space-between; font-weight:700; font-size:13.5px; margin-bottom:3px;">
+                    <span>Deal Won: Orbit Global ($32,000)</span>
+                    <span style="font-size:11px; color:#6b7280; font-weight:500;">1h ago</span>
+                  </div>
+                  <p style="font-size:12.5px; color:#4b5563; line-height:1.4;">Sarah Miller successfully closed the enterprise agreement with Orbit Global. Total pipeline revenue updated.</p>
+                </div>
+              </div>
+
+              <div style="display:flex; align-items:flex-start; gap:14px; padding:12px; background:#f8fafc; border-radius:14px;">
+                <div style="width:36px; height:36px; border-radius:10px; background:#3b82f6; color:white; display:flex; align-items:center; justify-content:center; font-size:16px;">📅</div>
+                <div style="flex:1;">
+                  <div style="display:flex; justify-content:space-between; font-weight:700; font-size:13.5px; margin-bottom:3px;">
+                    <span>New Demo Scheduled: Finova AI</span>
+                    <span style="font-size:11px; color:#6b7280; font-weight:500;">3h ago</span>
+                  </div>
+                  <p style="font-size:12.5px; color:#4b5563; line-height:1.4;">Calendar invitation confirmed for today at 2:00 PM with Lisa Chen.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================
+             VIEW 7: SETTINGS
+             ======================================================== -->
+        <div id="view-setting" class="tab-page">
+          <div class="dashboard-header stagger-card">
+            <div class="header-text">
+              <h1>Workspace Settings</h1>
+              <p>Configure AI sales copilot models, team roles, and CRM integrations.</p>
+            </div>
+            <button class="primary-pill-btn" onclick="triggerToast('Settings saved successfully')">Save Changes</button>
+          </div>
+
+          <div class="team-card stagger-card">
+            <h3 style="font-size:15px; margin-bottom:12px;">Connected CRM Integrations</h3>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:12px; border:1px solid #e2e8f0; border-radius:12px;">
+                <div>
+                  <div style="font-weight:700; font-size:13.5px;">Salesforce Enterprise Sync</div>
+                  <div style="font-size:11.5px; color:#64748b;">Live real-time sync with 248 accounts</div>
+                </div>
+                <span class="status-badge-active">Connected</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:12px; border:1px solid #e2e8f0; border-radius:12px;">
+                <div>
+                  <div style="font-weight:700; font-size:13.5px;">HubSpot Lead Pipeline</div>
+                  <div style="font-size:11.5px; color:#64748b;">Bidirectional contact enrichment & qualification</div>
+                </div>
+                <span class="status-badge-active">Connected</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================
+             VIEW 8: HELP & SUPPORT
+             ======================================================== -->
+        <div id="view-help" class="tab-page">
+          <div class="dashboard-header stagger-card">
+            <div class="header-text">
+              <h1>Help & Support Center</h1>
+              <p>Documentation, video walkthroughs, and 24/7 AI Sales Representative assist.</p>
+            </div>
+            <button class="primary-pill-btn" onclick="triggerToast('Live support chat opened')">Chat with Support</button>
+          </div>
+
+          <div class="team-card stagger-card">
+            <h3 style="font-size:15px; margin-bottom:14px;">Frequently Asked Questions</h3>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div style="padding:12px 16px; background:#f8fafc; border-radius:10px; font-weight:600; font-size:13px; cursor:pointer;" onclick="triggerToast('Opening FAQ')">
+                How does AI Sales Rep calculate the 90+ Intent Score?
+              </div>
+              <div style="padding:12px 16px; background:#f8fafc; border-radius:10px; font-weight:600; font-size:13px; cursor:pointer;" onclick="triggerToast('Opening FAQ')">
+                Can I customize automated email pitch templates per SDR?
+              </div>
+              <div style="padding:12px 16px; background:#f8fafc; border-radius:10px; font-weight:600; font-size:13px; cursor:pointer;" onclick="triggerToast('Opening FAQ')">
+                How to invite team members with specific pipeline permissions?
+              </div>
+            </div>
+          </div>
         </div>
 
       </section>
@@ -2047,82 +2896,59 @@
 
   <!-- Dynamic Smooth Tab Transition Script -->
   <script>
-    // Tab switching with slow-motion dynamic transition
     const navItems = document.querySelectorAll('.nav-item');
-    const container = document.getElementById('dynamicViewContainer');
-    const pageTitle = document.getElementById('pageTitle');
-    const pageSubtitle = document.getElementById('pageSubtitle');
+    const allPages = document.querySelectorAll('.tab-page');
 
-    const tabData = {
-      dashboard: {
-        title: "Dashboard",
-        subtitle: "Good morning, Totok! Here's what's happening with your sales today."
-      },
-      leads: {
-        title: "Leads Management",
-        subtitle: "You currently have 248 active leads pipeline with 42 recently converted."
-      },
-      pipeline: {
-        title: "Deals & Pipeline",
-        subtitle: "Total pipeline value is $184,500. Deals velocity is +24% vs last week."
-      },
-      team: {
-        title: "Team Performance",
-        subtitle: "Overview of SDRs, Sales Specialists and Account Executives conversion rates."
-      },
-      task: {
-        title: "Tasks & Schedules",
-        subtitle: "Here are all follow-ups, calls, and email tasks assigned for today."
-      },
-      notification: {
-        title: "Notifications & Alerts",
-        subtitle: "You have 3 unread priority updates from your AI sales copilot."
-      },
-      setting: {
-        title: "Workspace Settings",
-        subtitle: "Configure AI sales models, integrations, team permissions, and alerts."
-      },
-      help: {
-        title: "Help & Support Center",
-        subtitle: "Find answers, video walkthroughs, and chat directly with sales engineers."
-      }
-    };
+    // Tab switching function - Zero Empty Screen + Staggered One-by-One Card Cascades
+    function switchTab(tabKey) {
+      if (!tabKey) return;
 
+      // 1. Update Active State on Sidebar
+      navItems.forEach(item => {
+        if (item.getAttribute('data-tab') === tabKey) {
+          item.classList.add('active');
+        } else {
+          item.classList.remove('active');
+        }
+      });
+
+      // 2. Immediate page switch (No empty void / white flash!)
+      allPages.forEach(page => page.classList.remove('active-page'));
+
+      const targetPage = document.getElementById(`view-${tabKey}`);
+      if (!targetPage) return;
+
+      targetPage.classList.add('active-page');
+
+      // 3. Stagger each card one by one in slow motion!
+      const cards = targetPage.querySelectorAll('.stagger-card');
+      cards.forEach((card, index) => {
+        // Reset animation
+        card.style.animation = 'none';
+        void card.offsetWidth; // Force browser reflow to reset
+        // Stagger delay: 0.08s per card gives delicious slow-motion cascade!
+        const delay = (index * 0.08).toFixed(3);
+        card.style.animation = `cardStaggerIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s forwards`;
+      });
+
+      // 4. Re-trigger count-up number animations on cards in this page
+      reanimateCounters(targetPage);
+    }
+
+    // Attach click listeners to all nav items
     navItems.forEach(item => {
       item.addEventListener('click', function() {
         const tabKey = this.getAttribute('data-tab');
-        if (!tabKey) return;
-
-        // Active state
-        navItems.forEach(i => i.classList.remove('active'));
-        this.classList.add('active');
-
-        // Dynamic Slow Motion Animation Out -> In
-        container.classList.remove('animating-in');
-        container.classList.add('animating-out');
-
-        setTimeout(() => {
-          // Update texts
-          const data = tabData[tabKey] || { title: tabKey, subtitle: 'Overview' };
-          pageTitle.textContent = data.title;
-          pageSubtitle.textContent = data.subtitle;
-
-          // Re-trigger counter animations
-          reanimateCounters();
-
-          // Smooth Slow Motion Slide in
-          container.classList.remove('animating-out');
-          container.classList.add('animating-in');
-        }, 320);
+        switchTab(tabKey);
       });
     });
 
-    // Count-up animation
-    function reanimateCounters() {
-      document.querySelectorAll('.count-up').forEach(counter => {
+    // Count-up numbers animation for metrics
+    function reanimateCounters(scope = document) {
+      scope.querySelectorAll('.count-up').forEach(counter => {
         const target = +counter.getAttribute('data-target');
         let count = 0;
-        const duration = 800; // ms
+        const duration = 750;
         const stepTime = 25;
         const totalSteps = duration / stepTime;
         const increment = target / totalSteps;
@@ -2137,24 +2963,43 @@
           }
         }, stepTime);
       });
+
+      scope.querySelectorAll('.count-currency').forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        let count = 0;
+        const duration = 750;
+        const stepTime = 25;
+        const totalSteps = duration / stepTime;
+        const increment = target / totalSteps;
+
+        const timer = setInterval(() => {
+          count += increment;
+          if (count >= target) {
+            counter.textContent = '$' + target.toLocaleString();
+            clearInterval(timer);
+          } else {
+            counter.textContent = '$' + Math.floor(count).toLocaleString();
+          }
+        }, stepTime);
+      });
     }
 
-    // AI Insight interactive chips & messages
+    // AI Insight prompt chips
     function handleChipClick(promptText) {
       const input = document.getElementById('aiInput');
       input.value = promptText;
-      triggerToast(`AI selected prompt: "${promptText}"`);
+      triggerToast(`AI selected: "${promptText}"`);
     }
 
     function sendAiMessage() {
       const input = document.getElementById('aiInput');
       const val = input.value.trim();
       if (!val) return;
-      triggerToast(`AI Thinking: "${val}"`);
+      triggerToast(`AI Copilot thinking: "${val}"`);
       input.value = '';
     }
 
-    // Toast notification helper
+    // Demo notification toast helper
     let toastTimeout;
     function triggerToast(msg) {
       const toast = document.getElementById('demoToast');
@@ -2167,9 +3012,9 @@
       }, 2600);
     }
 
-    // Run counter on load
+    // Initialize first load
     window.addEventListener('DOMContentLoaded', () => {
-      reanimateCounters();
+      switchTab('dashboard');
     });
   </script>
 </body>
