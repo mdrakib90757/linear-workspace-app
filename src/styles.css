@@ -1,30 +1,135 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('https://static.linear.app/fonts/InterVariable.woff2?v=4.1') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
 
 :root {
-  --bg-app: #0b0c0e;
-  --bg-sidebar: #0b0c0e;
+  /* ==========================================================================
+     Linear Design Tokens (Extracted from linear.app DESIGN.md)
+     ========================================================================== */
+
+  /* Exact Color Tokens from DESIGN.md */
+  --color-primary: #5E6AD2;
+  --color-secondary: #E4F222;
+  --color-tertiary: #EB5757;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #0F1011;
+
+  /* Linear Application Surface & Background Hierarchy */
+  --bg-app: #08090A;
+  --bg-sidebar: #08090A;
+  --bg-surface: #0F1011;
+  --bg-secondary: #0D0E10;
   --bg-panel: #111215;
   --bg-card: #121316;
-  --bg-card-hover: #16171c;
-  --bg-popover: #18191d;
-  --bg-hover: rgba(255, 255, 255, 0.06);
-  --bg-active: rgba(255, 255, 255, 0.09);
+  --bg-card-hover: #16171C;
+  --bg-popover: #18191D;
+  --bg-elevated: #1A1B1E;
+  --bg-tertiary: #1F2023;
+  --bg-hover: rgba(255, 255, 255, 0.05);
+  --bg-active: rgba(255, 255, 255, 0.08);
 
+  /* Linear Border & Line Tokens */
   --border-subtle: rgba(255, 255, 255, 0.04);
   --border-primary: rgba(255, 255, 255, 0.08);
   --border-active: rgba(255, 255, 255, 0.16);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-line: #242424;
 
-  --text-primary: #f7f8f8;
-  --text-secondary: #8a8f98;
-  --text-muted: #62666d;
-  --text-dim: #44474f;
+  /* Linear Text Tokens */
+  --text-primary: #F7F8F8;
+  --text-secondary: #8A8F98;
+  --text-muted: #62666D;
+  --text-tertiary: #5E6772;
+  --text-dim: #44474F;
 
-  --accent-brand: #5e6ad2;
-  --accent-brand-hover: #6f7cf4;
-  --accent-blue: #0284c7;
-  --accent-orange: #ea580c;
+  /* Accent & Brand Tokens */
+  --accent-brand: #5E6AD2;
+  --accent-brand-hover: #6F7CF4;
+  --accent-primary: #5E6AD2;
+  --accent-secondary: #E4F222;
+  --accent-tertiary: #EB5757;
 
-  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Linear Observed Spacing Tokens from DESIGN.md */
+  --space-xs: 1px;
+  --space-sm: 3px;
+  --space-md: 4px;
+  --space-lg: 5px;
+  --space-xl: 6px;
+  --space-xxl: 7px;
+  --space-xxxl: 8px;
+  --space-xxxxl: 10px;
+  --space-base: 4px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+
+  /* Linear Observed Rounded Tokens from DESIGN.md */
+  --rounded-sm: 1.5px;
+  --rounded-md: 2px;
+  --rounded-lg: 3px;
+  --rounded-xl: 4px;
+  --rounded-full: 9999px;
+
+  /* Linear Observed Elevation & Depth from DESIGN.md */
+  --shadow-border: rgba(0, 0, 0, 0.2) 0px 0px 0px 1px;
+  --shadow-inset: rgba(0, 0, 0, 0.2) 0px 0px 12px 0px inset;
+  --shadow-glow: rgba(0, 0, 0, 0.25) 0px 2px 32px 0px;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.06);
+
+  /* Linear Observed Component Specs from DESIGN.md */
+  --button-observed-bg: #E5E5E6;
+  --button-observed-color: #08090A;
+  --button-observed-radius: 9999px;
+  --button-observed-padding: 0px 20px;
+  --button-observed-height: 44px;
+  --input-observed-radius: 0px;
+  --input-observed-padding: 0px 32px 0px 63.8px;
+
+  /* Fonts & Font Features */
+  --font-family: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Berkeley Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-features: "cv01", "ss03";
+  --font-features-mono: "cv01", "ss02";
+}
+
+/* Light Mode support aligned with DESIGN.md surface & on-surface tokens */
+:root[data-theme='light'] {
+  --bg-app: #F5F5F7;
+  --bg-sidebar: #F5F5F7;
+  --bg-surface: #FFFFFF;
+  --bg-secondary: #FAFAFA;
+  --bg-panel: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F0F0F2;
+  --bg-popover: #FFFFFF;
+  --bg-elevated: #ECECEF;
+  --bg-tertiary: #E4E4E8;
+  --bg-hover: rgba(0, 0, 0, 0.04);
+  --bg-active: rgba(0, 0, 0, 0.08);
+
+  --border-subtle: rgba(0, 0, 0, 0.04);
+  --border-primary: #D8D8DE;
+  --border-active: rgba(0, 0, 0, 0.16);
+  --border-color: #D8D8DE;
+  --border-line: #E5E5E8;
+
+  --text-primary: #0F1011;
+  --text-secondary: #5E6772;
+  --text-muted: #8A8F98;
+  --text-tertiary: #8A8F98;
+  --text-dim: #A1A5AD;
+
+  --button-observed-bg: #0F1011;
+  --button-observed-color: #FFFFFF;
 }
 
 * {
@@ -41,6 +146,7 @@ html, body {
   background-color: var(--bg-app);
   color: var(--text-primary);
   font-family: var(--font-family);
+  font-feature-settings: var(--font-features);
   font-size: 13px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -49,20 +155,175 @@ html, body {
   user-select: none;
 }
 
-button {
+/* Linear Button observed style */
+.linear-btn-observed {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--button-observed-height);
+  padding: var(--button-observed-padding);
+  background-color: var(--button-observed-bg);
+  color: var(--button-observed-color);
+  border-radius: var(--button-observed-radius);
+  font-family: var(--font-family);
+  font-feature-settings: var(--font-features);
+  font-size: 14px;
+  font-weight: 510;
+  letter-spacing: -0.182px;
+  border: 1px solid rgba(229, 229, 230, 0.2);
   cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.1s ease;
 }
 
-input, textarea, select, button {
-  font-family: inherit;
+.linear-btn-observed:hover {
+  opacity: 0.92;
 }
 
+.linear-btn-observed:active {
+  transform: scale(0.98);
+}
+
+.linear-btn-primary {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+/* Linear Input observed style */
+.linear-input-observed {
+  border-radius: var(--input-observed-radius);
+  padding: var(--input-observed-padding);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-feature-settings: var(--font-features);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.linear-input-observed:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(94, 106, 210, 0.25);
+}
+
+/* Monospace font styling matching Berkeley Mono from DESIGN.md */
+.font-mono {
+  font-family: var(--font-mono);
+  font-feature-settings: var(--font-features-mono);
+}
+
+/* Typography Utility Classes extracted from DESIGN.md */
+.type-headline-lg {
+  font-size: 72px;
+  font-weight: 510;
+  line-height: 1;
+  letter-spacing: -1.584px;
+}
+
+.type-headline-display {
+  font-size: 64px;
+  font-weight: 510;
+  line-height: 1;
+  letter-spacing: -1.408px;
+}
+
+.type-headline-lg-2 {
+  font-size: 48px;
+  font-weight: 510;
+  line-height: 1;
+  letter-spacing: -1.056px;
+}
+
+.type-body-md {
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.13;
+  letter-spacing: -0.704px;
+}
+
+.type-body-md-2 {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.33;
+  letter-spacing: -0.288px;
+}
+
+.type-headline-md {
+  font-size: 20px;
+  font-weight: 590;
+  line-height: 1.33;
+  letter-spacing: -0.24px;
+}
+
+.type-body-md-3 {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.165px;
+}
+
+.type-headline-sm {
+  font-size: 16px;
+  font-weight: 590;
+  line-height: 1.75;
+}
+
+.type-body-14 {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.182px;
+}
+
+.type-body-14-medium {
+  font-size: 14px;
+  font-weight: 590;
+  line-height: 1.5;
+  letter-spacing: -0.182px;
+}
+
+.type-body-13 {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.54;
+  letter-spacing: -0.13px;
+}
+
+.type-body-13-medium {
+  font-size: 13px;
+  font-weight: 510;
+  line-height: 1.5;
+  letter-spacing: -0.13px;
+}
+
+.type-body-12 {
+  font-size: 12px;
+  font-weight: 510;
+  line-height: 1.17;
+}
+
+.type-body-11 {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.27;
+}
+
+.type-body-10 {
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.15px;
+}
+
+/* Linear Selection */
 ::selection {
   background: rgba(94, 106, 210, 0.35);
-  color: #ffffff;
+  color: #FFFFFF;
 }
 
-/* Custom linear scrollbars */
+/* Linear Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -74,7 +335,7 @@ input, textarea, select, button {
 
 ::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.08);
-  border-radius: 4px;
+  border-radius: var(--rounded-xl);
 }
 
 ::-webkit-scrollbar-thumb:hover {

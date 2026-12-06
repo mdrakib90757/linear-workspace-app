@@ -1,11 +1,14 @@
 .detail-panel-wrapper {
-  padding: 16px;
+  padding: var(--space-20);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-16);
   border-left: 1px solid var(--border-color);
-  background: var(--bg-secondary);
+  background: var(--bg-surface);
   height: 100%;
+  overflow-y: auto;
+  font-family: var(--font-family);
+  font-feature-settings: var(--font-features);
 }
 
 .panel-header {
@@ -15,41 +18,72 @@
 }
 
 .issue-identifier {
-  font-weight: 600;
-  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-feature-settings: var(--font-features-mono);
+  font-size: 13px;
+  font-weight: 510;
+  color: var(--text-muted);
+  letter-spacing: -0.182px;
 }
 
 .close-btn {
   background: transparent;
-  border: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--rounded-md);
   color: var(--text-muted);
   cursor: pointer;
+  padding: 4px 8px;
+  font-size: 12px;
+  transition: all 0.15s ease;
+}
+
+.close-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--border-primary);
 }
 
 .title {
-  font-size: 18px;
-  font-weight: 600;
-  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 590;
+  line-height: 1.33;
+  letter-spacing: -0.24px;
+  color: var(--text-primary);
+  margin-bottom: var(--space-12);
 }
 
 .description {
+  font-size: 14px;
+  font-weight: 400;
   color: var(--text-secondary);
   line-height: 1.6;
+  letter-spacing: -0.182px;
 }
 
 .metadata-grid {
-  margin-top: 20px;
+  margin-top: var(--space-24);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-12);
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--border-color);
 }
 
 .meta-row {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   font-size: 13px;
+  letter-spacing: -0.13px;
 }
 
 .label {
   color: var(--text-muted);
+  font-weight: 400;
+}
+
+.value {
+  color: var(--text-primary);
+  font-weight: 510;
+  font-feature-settings: var(--font-features);
 }
