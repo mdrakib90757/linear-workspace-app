@@ -48,7 +48,7 @@ export function WorkspaceSidebar() {
   // Determine active folder ID from URL (`/folders/[folderId]`, defaulting `/` -> `finance`)
   const activeFolderId =
     pathname === '/'
-      ? 'finance'
+      ? null
       : pathname.startsWith('/folders/')
         ? pathname.replace('/folders/', '')
         : null;
@@ -56,20 +56,20 @@ export function WorkspaceSidebar() {
   return (
     <aside
       aria-label="Workspace navigation"
-      className="w-[224px] shrink-0 bg-[#F8F9FB] border border-[#E7E9EE] rounded-[24px] p-3.5 flex flex-col justify-between fn-shell-shadow select-none"
+      className="w-[272px] shrink-0 bg-[#F1F2F4] border border-[#E8EAEE] rounded-[26px] p-4 flex flex-col justify-between fn-shell-shadow select-none"
     >
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-6">
         {/* Workspace Header Switcher */}
         <Link
           href="/folders/finance"
           className="flex items-center justify-between px-1 py-0.5 rounded-xl hover:bg-black/[0.03] transition-colors"
         >
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-[11px] bg-[#151619] text-white flex items-center justify-center font-semibold text-sm shadow-sm">
+            <div className="w-10 h-10 rounded-[12px] bg-[#151619] text-white flex items-center justify-center font-semibold text-[15px] shadow-sm">
               F
             </div>
             <div className="flex flex-col">
-              <span className="text-[13.5px] font-semibold text-[#151619] leading-tight">
+              <span className="text-[14px] font-semibold text-[#151619] leading-tight">
                 Fieldnote
               </span>
               <span className="text-[11px] text-[#848994] leading-tight mt-0.5">
@@ -84,7 +84,7 @@ export function WorkspaceSidebar() {
         <button
           type="button"
           onClick={() => setSearchOpen(true)}
-          className="w-full flex items-center justify-between bg-[#EFEFF3] hover:bg-[#E8E9EE] transition-colors rounded-[11px] px-2.5 py-2 text-left cursor-pointer"
+          className="w-full flex items-center justify-between bg-[#E9EAEE] hover:bg-[#E2E4E9] transition-colors rounded-xl px-3 py-2.5 text-left cursor-pointer"
         >
           <span className="flex items-center gap-2 text-[12.5px] text-[#848994]">
             <Search className="w-3.5 h-3.5 text-[#8B909A]" strokeWidth={1.9} />
@@ -97,20 +97,20 @@ export function WorkspaceSidebar() {
 
         {/* WORKSPACE Section */}
         <div>
-          <p className="text-[10px] font-semibold tracking-[0.07em] text-[#969BA5] uppercase px-2 mb-1.5">
+          <p className="text-[10px] font-semibold tracking-[0.07em] text-[#969BA5] uppercase px-2 mb-2">
             Workspace
           </p>
-          <nav className="flex flex-col gap-0.5">
+          <nav className="flex flex-col gap-2.5">
             <SidebarNavLink
               href="/overview"
-              active={pathname === '/overview'}
-              icon={<LayoutGrid className="w-3.5 h-3.5" strokeWidth={1.85} />}
+              active={pathname === '/' || pathname === '/overview'}
+              icon={<LayoutGrid className="w-[15px] h-[15px]" strokeWidth={1.85} />}
               label="Overview"
             />
             <SidebarNavLink
               href="/workflows"
               active={pathname === '/workflows'}
-              icon={<Waypoints className="w-3.5 h-3.5" strokeWidth={1.85} />}
+              icon={<Waypoints className="w-[15px] h-[15px]" strokeWidth={1.85} />}
               label="Workflows"
               rightSlot={
                 <span className="text-[11.5px] font-medium text-[#8B909A] tabular-nums">
@@ -121,11 +121,11 @@ export function WorkspaceSidebar() {
             <SidebarNavLink
               href="/approvals"
               active={pathname === '/approvals'}
-              icon={<CheckCircle2 className="w-3.5 h-3.5" strokeWidth={1.85} />}
+              icon={<CheckCircle2 className="w-[15px] h-[15px]" strokeWidth={1.85} />}
               label="Approvals"
               rightSlot={
                 pendingApprovalCount > 0 ? (
-                  <span className="w-[18px] h-[18px] rounded-full bg-[#C8F64B] text-[#151619] text-[10.5px] font-semibold flex items-center justify-center tabular-nums">
+                  <span className="w-[19px] h-[19px] rounded-full bg-[#C8F64B] text-[#151619] text-[10.5px] font-semibold flex items-center justify-center tabular-nums">
                     {pendingApprovalCount}
                   </span>
                 ) : null
@@ -134,7 +134,7 @@ export function WorkspaceSidebar() {
             <SidebarNavLink
               href="/runs"
               active={pathname === '/runs'}
-              icon={<Clock className="w-3.5 h-3.5" strokeWidth={1.85} />}
+              icon={<Clock className="w-[15px] h-[15px]" strokeWidth={1.85} />}
               label="Run history"
             />
           </nav>
@@ -142,13 +142,13 @@ export function WorkspaceSidebar() {
 
         {/* LIVE Section */}
         <div>
-          <p className="text-[10px] font-semibold tracking-[0.07em] text-[#969BA5] uppercase px-2 mb-1.5">
+          <p className="text-[10px] font-semibold tracking-[0.07em] text-[#969BA5] uppercase px-2 mb-2">
             Live
           </p>
-          <div className="flex flex-col gap-0.5">
+          <div className="flex flex-col gap-2.5">
             <Link
               href="/runs"
-              className="flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-black/[0.03] transition-colors"
+              className="flex items-center justify-between px-2 py-2.5 rounded-[10px] hover:bg-black/[0.03] transition-colors"
             >
               <span className="flex items-center gap-2.5 text-[12.5px] text-[#3B3F48]">
                 <span className="w-2.5 h-2.5 rounded-full border-[2.5px] border-[#9CE02E] bg-[#ECFBCE] inline-block" />
@@ -161,10 +161,10 @@ export function WorkspaceSidebar() {
 
             <Link
               href="/runs"
-              className="flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-black/[0.03] transition-colors"
+              className="flex items-center justify-between px-2 py-2.5 rounded-[10px] hover:bg-black/[0.03] transition-colors"
             >
               <span className="flex items-center gap-2.5 text-[12.5px] text-[#3B3F48]">
-                <span className="w-2.5 h-2.5 rounded-full border-[1.75px] border-[#9EA3AE] inline-block" />
+                <span className="w-[9px] h-[9px] rotate-45 border-[1.6px] border-[#3B3F48] rounded-[1px] inline-block mx-[3px]" />
                 <span>Queued</span>
               </span>
               <span className="text-[11.5px] font-medium text-[#8B909A] tabular-nums">
@@ -174,7 +174,7 @@ export function WorkspaceSidebar() {
 
             <Link
               href="/runs"
-              className="flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-black/[0.03] transition-colors"
+              className="flex items-center justify-between px-2 py-2.5 rounded-[10px] hover:bg-black/[0.03] transition-colors"
             >
               <span className="flex items-center gap-2.5 text-[12.5px] text-[#3B3F48]">
                 <span className="w-2 h-2 rounded-full bg-[#E24A3B] inline-block ml-[1px] mr-[1px]" />
@@ -189,7 +189,7 @@ export function WorkspaceSidebar() {
 
         {/* FOLDERS Tree Section */}
         <div>
-          <div className="flex items-center justify-between px-2 mb-1.5">
+          <div className="flex items-center justify-between px-2 mb-2">
             <p className="text-[10px] font-semibold tracking-[0.07em] text-[#969BA5] uppercase">
               Folders
             </p>
@@ -203,7 +203,7 @@ export function WorkspaceSidebar() {
             </button>
           </div>
 
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-2">
             {SIDEBAR_FOLDERS.map((folder) => {
               const isParentActive = activeFolderId === folder.id;
               const isChildActive = folder.children?.some(
@@ -216,7 +216,7 @@ export function WorkspaceSidebar() {
                 <div key={folder.id} className="flex flex-col">
                   <Link
                     href={`/folders/${folder.id}`}
-                    className={`flex items-center justify-between px-2.5 py-2 rounded-[11px] transition-all ${
+                    className={`flex items-center justify-between px-2.5 py-2.5 rounded-xl transition-all ${
                       isParentActive
                         ? 'bg-white border border-[#E6E8EE] fn-subcard-shadow text-[#151619] font-semibold'
                         : isChildActive
@@ -240,14 +240,14 @@ export function WorkspaceSidebar() {
 
                   {/* Nested Subfolder Tree */}
                   {showChildren && (
-                    <div className="ml-4 pl-3 mt-1 mb-1 border-l border-[#E2E4E9] flex flex-col gap-0.5">
+                    <div className="ml-4 pl-3 mt-1 mb-1 border-l border-[#E2E4E9] flex flex-col gap-1">
                       {folder.children!.map((child) => {
                         const childActive = activeFolderId === child.id;
                         return (
                           <Link
                             key={child.id}
                             href={`/folders/${child.id}`}
-                            className={`flex items-center justify-between px-2 py-1.5 rounded-lg text-[12px] transition-colors ${
+                            className={`flex items-center justify-between px-2 py-2 rounded-lg text-[12px] transition-colors ${
                               childActive
                                 ? 'bg-white border border-[#E6E8EE] fn-subcard-shadow text-[#151619] font-semibold'
                                 : 'text-[#4C515C] hover:bg-black/[0.03]'
@@ -282,9 +282,9 @@ export function WorkspaceSidebar() {
 
       {/* Bottom User Card */}
       <div className="mt-4 pt-1">
-        <div className="bg-white border border-[#E7E9EE] rounded-[14px] px-2.5 py-2 flex items-center justify-between fn-subcard-shadow">
+        <div className="bg-white border border-[#E7E9EE] rounded-[15px] px-3 py-2.5 flex items-center justify-between fn-subcard-shadow">
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-full bg-[#ECEEF2] text-[#494E59] text-[10.5px] font-semibold flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full bg-[#ECEEF2] text-[#494E59] text-[11px] font-semibold flex items-center justify-center">
               DK
             </div>
             <div className="flex flex-col">
@@ -321,7 +321,7 @@ function SidebarNavLink({
   return (
     <Link
       href={href}
-      className={`flex items-center justify-between px-2 py-1.5 rounded-lg text-[12.5px] transition-colors ${
+      className={`flex items-center justify-between px-2.5 py-2.5 rounded-[11px] text-[12.5px] transition-colors ${
         active
           ? 'bg-white border border-[#E6E8EE] fn-subcard-shadow text-[#151619] font-semibold'
           : 'text-[#3B3F48] hover:bg-black/[0.03]'

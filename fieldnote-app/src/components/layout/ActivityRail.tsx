@@ -37,30 +37,30 @@ export function ActivityRail() {
   const { pendingApprovalCount, openNewWorkflowModal, setSearchOpen } =
     useWorkspace();
 
-  const isOverview = pathname === '/overview';
+  const isOverview = pathname === '/overview' || pathname === '/';
   const isWorkflows = pathname === '/workflows';
   const isApprovals = pathname === '/approvals';
   const isRuns = pathname === '/runs';
-  const isFolders = pathname === '/' || pathname.startsWith('/folders');
+  const isFolders = pathname.startsWith('/folders');
 
   return (
     <aside
       aria-label="Console utility rail"
-      className="hidden md:flex flex-col items-center gap-2.5 w-[48px] shrink-0 select-none"
+      className="hidden md:flex flex-col items-center gap-2.5 w-[72px] shrink-0 select-none"
     >
       {/* 1. Top Dark Navigation Pill */}
-      <div className="w-full bg-[#151619] rounded-[22px] py-2.5 px-1.5 flex flex-col items-center gap-1.5 fn-dark-rail-shadow border border-white/5">
+      <div className="w-full bg-[#151619] rounded-[26px] py-4 px-2 flex flex-col items-center gap-2.5 fn-dark-rail-shadow border border-white/5">
         {/* Top quick-create button */}
         <button
           type="button"
           onClick={() => openNewWorkflowModal('finance')}
           title="Quick create workflow"
-          className="w-7 h-7 rounded-full bg-[#24262B] hover:bg-[#2F3239] text-[#A2A7B2] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+          className="w-9 h-9 rounded-full bg-[#24262B] hover:bg-[#2F3239] text-[#A2A7B2] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
         >
-          <span className="text-sm leading-none font-light">+</span>
+          <span className="text-base leading-none font-light">+</span>
         </button>
 
-        <div className="w-5 h-px bg-white/10 my-0.5" />
+        <div className="w-6 h-px bg-white/10 my-1" />
 
         {/* Overview */}
         <RailIconLink
@@ -121,27 +121,27 @@ export function ActivityRail() {
           type="button"
           onClick={() => setSearchOpen(true)}
           title="Search integrations & commands (⌘K)"
-          className="w-8 h-8 rounded-[10px] text-[#7D828E] hover:text-white hover:bg-[#23252A] flex items-center justify-center transition-colors cursor-pointer"
+          className="w-10 h-10 rounded-[13px] text-[#7D828E] hover:text-white hover:bg-[#23252A] flex items-center justify-center transition-colors cursor-pointer"
         >
-          <Plug className="w-4 h-4" strokeWidth={1.75} />
+          <Plug className="w-[17px] h-[17px]" strokeWidth={1.75} />
         </button>
 
         <button
           type="button"
           onClick={() => setSearchOpen(true)}
           title="Fieldnote AI Assistant / Quick Command"
-          className="w-8 h-8 rounded-[10px] text-[#7D828E] hover:text-[#B7F32B] hover:bg-[#23252A] flex items-center justify-center transition-colors cursor-pointer"
+          className="w-10 h-10 rounded-[13px] text-[#7D828E] hover:text-[#B7F32B] hover:bg-[#23252A] flex items-center justify-center transition-colors cursor-pointer"
         >
-          <Sparkles className="w-3.5 h-3.5" strokeWidth={1.75} />
+          <Sparkles className="w-4 h-4" strokeWidth={1.75} />
         </button>
       </div>
 
       {/* 2. Middle 24H Telemetry Sparkline Pill */}
       <div
         title="24-hour workspace execution telemetry"
-        className="w-full bg-[#F8F9FB] border border-[#E7E9EE] rounded-[22px] py-3 px-2 flex flex-col items-center gap-2 fn-shell-shadow"
+        className="w-full bg-[#F8F9FB] border border-[#E7E9EE] rounded-[26px] py-4 px-2 flex flex-col items-center gap-2.5 fn-shell-shadow"
       >
-        <span className="text-[9px] font-semibold tracking-wider text-[#8B909A]">
+        <span className="text-[9.5px] font-semibold tracking-wider text-[#8B909A]">
           24H
         </span>
         <div className="flex flex-col items-center gap-[3px]">
@@ -155,7 +155,7 @@ export function ActivityRail() {
             return (
               <span
                 key={idx}
-                className={`block w-[11px] h-[2px] rounded-full ${colorClass}`}
+                className={`block w-[14px] h-[2.5px] rounded-full ${colorClass}`}
               />
             );
           })}
@@ -163,9 +163,9 @@ export function ActivityRail() {
       </div>
 
       {/* 3. Bottom Rotated Brand Pill + Dark Settings Button */}
-      <div className="w-full flex-1 min-h-[170px] bg-[#F8F9FB] border border-[#E7E9EE] rounded-[22px] p-1.5 flex flex-col items-center justify-between fn-shell-shadow">
+      <div className="w-full flex-1 min-h-[190px] bg-[#F8F9FB] border border-[#E7E9EE] rounded-[26px] p-2 flex flex-col items-center justify-between fn-shell-shadow">
         <div className="flex-1 flex items-center justify-center overflow-hidden py-3">
-          <span className="-rotate-90 whitespace-nowrap text-[9px] font-medium tracking-[0.22em] text-[#8E939E] uppercase">
+          <span className="-rotate-90 whitespace-nowrap text-[9.5px] font-medium tracking-[0.24em] text-[#8E939E] uppercase">
             FIELDNOTE · OPS CONSOLE
           </span>
         </div>
@@ -173,9 +173,9 @@ export function ActivityRail() {
         <Link
           href="/overview"
           title="Console settings & overview"
-          className="w-9 h-9 rounded-[14px] bg-[#16171A] hover:bg-[#26282E] text-white flex items-center justify-center transition-colors"
+          className="w-10 h-10 rounded-[15px] bg-[#16171A] hover:bg-[#26282E] text-white flex items-center justify-center transition-colors"
         >
-          <SlidersHorizontal className="w-4 h-4" strokeWidth={1.75} />
+          <SlidersHorizontal className="w-[17px] h-[17px]" strokeWidth={1.75} />
         </Link>
       </div>
     </aside>
@@ -201,7 +201,7 @@ function RailIconLink({
     <Link
       href={href}
       title={label}
-      className={`relative w-8 h-8 rounded-[10px] flex items-center justify-center transition-colors ${
+      className={`relative w-10 h-10 rounded-[13px] flex items-center justify-center transition-colors ${
         active
           ? 'bg-[#292B31] text-white'
           : 'text-[#848994] hover:text-white hover:bg-[#23252A]'
@@ -209,7 +209,7 @@ function RailIconLink({
     >
       {/* Lime-green active indicator bar on the left edge */}
       {active && (
-        <span className="absolute -left-[6px] top-1/2 -translate-y-1/2 w-[3px] h-4 rounded-r-full bg-[#B7F32B]" />
+        <span className="absolute -left-[7px] top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-r-full bg-[#B7F32B]" />
       )}
       {icon}
       {badgeDot && (

@@ -1,0 +1,5 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Default to a free model that can also read screenshots.
+  "model": "opencode/deepseek-v4.1-flash-free"
+}
