@@ -559,3 +559,341 @@ export const INITIAL_APPROVALS: ApprovalItem[] = [
     status: 'pending',
   },
 ];
+
+export interface WorkspacePreset {
+  id: 'ops' | 'eng' | 'eu';
+  name: string;
+  subtitle: string;
+  envBadge?: { label: string; tone: 'sandbox' | 'eu' };
+  apiToken: string;
+  liveCounts: { running: number; queued: number; failed: number };
+  overviewTotal: string;
+  overviewDelta: string;
+  sidebarFolders: SidebarFolderNode[];
+  folders: Record<string, FolderData>;
+  approvals: ApprovalItem[];
+}
+
+export const WORKSPACE_PRESETS: Record<string, WorkspacePreset> = {
+  ops: {
+    id: 'ops',
+    name: 'Fieldnote',
+    subtitle: 'Ops workspace',
+    apiToken: 'fn_live_ops_94f2a8c1e7b04d3fa9218c44e01b',
+    liveCounts: { running: 12, queued: 41, failed: 2 },
+    overviewTotal: '340',
+    overviewDelta: '↑ 20.4%',
+    sidebarFolders: SIDEBAR_FOLDERS,
+    folders: INITIAL_FOLDERS,
+    approvals: INITIAL_APPROVALS,
+  },
+  eng: {
+    id: 'eng',
+    name: 'Fieldnote',
+    subtitle: 'Engineering sandbox',
+    envBadge: { label: 'SANDBOX', tone: 'sandbox' },
+    apiToken: 'fn_sandbox_eng_31c9d02ab71e4890bb45f12c9a',
+    liveCounts: { running: 4, queued: 6, failed: 1 },
+    overviewTotal: '128',
+    overviewDelta: '↑ 8.1%',
+    sidebarFolders: [
+      { id: 'staging-deploys', name: 'Staging deploys', count: 7 },
+      { id: 'qa-pipelines', name: 'QA pipelines', count: 4, hasAlert: true },
+      { id: 'test-webhooks', name: 'Test webhooks', count: 3 },
+    ],
+    folders: {
+      'staging-deploys': {
+        id: 'staging-deploys',
+        name: 'Staging deploys',
+        breadcrumb: 'FIELDNOTE / SANDBOX / FOLDERS',
+        owner: 'Tomás Rivera',
+        workflows: [
+          {
+            id: 'wf-eng-1',
+            name: 'FastAPI preview deploy',
+            source: 'github',
+            target: 'ecs-staging',
+            iconType: 'refresh',
+            runs24h: makeRuns(22, 1, 1),
+            status: { type: 'healthy', label: 'Healthy' },
+            folderId: 'staging-deploys',
+          },
+          {
+            id: 'wf-eng-2',
+            name: 'Seed staging Postgres',
+            source: 'cron',
+            target: 'rds-staging',
+            iconType: 'download',
+            runs24h: makeRuns(24, 0, 0),
+            status: { type: 'scheduled', label: 'Next 15:00' },
+            folderId: 'staging-deploys',
+          },
+        ],
+        subfolders: [],
+        activities: [
+          {
+            id: 'act-eng-1',
+            type: 'success',
+            title: 'FastAPI preview deploy finished',
+            subtitle: 'R-4021 · PR #184 deployed',
+            time: '10:50',
+          },
+        ],
+        stats: {
+          runsThisWeek: '482',
+          successRate: '97.8%',
+          medianRun: '12.4 s',
+          created: '10 Jan 2025',
+        },
+        people: [
+          { id: 'p-tomas', initials: 'TR', name: 'Tomás Rivera', role: 'Owner', team: 'Platform' },
+          { id: 'p-dana', initials: 'DK', name: 'Dana Kim', role: 'Editor', team: 'Ops lead' },
+        ],
+      },
+      'qa-pipelines': {
+        id: 'qa-pipelines',
+        name: 'QA pipelines',
+        breadcrumb: 'FIELDNOTE / SANDBOX / FOLDERS',
+        owner: 'Dana Kim',
+        workflows: [
+          {
+            id: 'wf-eng-3',
+            name: 'Playwright E2E suite',
+            source: 'github',
+            target: 'slack',
+            iconType: 'document',
+            runs24h: makeRuns(18, 2, 4),
+            status: { type: 'slow', label: '1.8× slower' },
+            folderId: 'qa-pipelines',
+          },
+        ],
+        subfolders: [],
+        activities: [
+          {
+            id: 'act-eng-2',
+            type: 'error',
+            title: 'Playwright E2E suite flaked on checkout',
+            subtitle: 'R-4019 · Timeout 30s',
+            time: '09:15',
+          },
+        ],
+        stats: {
+          runsThisWeek: '214',
+          successRate: '94.2%',
+          medianRun: '38.0 s',
+          created: '14 Feb 2025',
+        },
+        people: [
+          { id: 'p-dana', initials: 'DK', name: 'Dana Kim', role: 'Owner', team: 'Ops lead' },
+        ],
+      },
+      'test-webhooks': {
+        id: 'test-webhooks',
+        name: 'Test webhooks',
+        breadcrumb: 'FIELDNOTE / SANDBOX / FOLDERS',
+        owner: 'Priya Shah',
+        workflows: [
+          {
+            id: 'wf-eng-4',
+            name: 'Stripe test-mode replay',
+            source: 'stripe-test',
+            target: 'fastapi',
+            iconType: 'card',
+            runs24h: makeRuns(24, 0, 0),
+            status: { type: 'healthy', label: 'Healthy' },
+            folderId: 'test-webhooks',
+          },
+        ],
+        subfolders: [],
+        activities: [
+          {
+            id: 'act-eng-3',
+            type: 'success',
+            title: 'Stripe test-mode replay completed',
+            subtitle: 'R-4015 · 50 mock events',
+            time: 'Yesterday',
+          },
+        ],
+        stats: {
+          runsThisWeek: '190',
+          successRate: '99.9%',
+          medianRun: '1.4 s',
+          created: '01 Mar 2025',
+        },
+        people: [
+          { id: 'p-priya', initials: 'PS', name: 'Priya Shah', role: 'Owner', team: 'Finance' },
+        ],
+      },
+    },
+    approvals: [
+      {
+        id: 'apr-eng-1',
+        workflowName: 'Seed staging Postgres',
+        requestedBy: 'Tomás Rivera',
+        folder: 'Staging deploys',
+        summary: 'Reset anonymized customer fixtures in staging DB',
+        requestedAt: '15m ago',
+        status: 'pending',
+      },
+    ],
+  },
+  eu: {
+    id: 'eu',
+    name: 'Fieldnote',
+    subtitle: 'EU production',
+    envBadge: { label: 'EU-PROD', tone: 'eu' },
+    apiToken: 'fn_live_eu_77a1c409e2f34812ac90d31e5b',
+    liveCounts: { running: 8, queued: 3, failed: 0 },
+    overviewTotal: '512',
+    overviewDelta: '↑ 24.1%',
+    sidebarFolders: [
+      { id: 'eu-payments', name: 'EU Payments', count: 9 },
+      { id: 'gdpr-audits', name: 'GDPR Audits', count: 4 },
+      { id: 'frankfurt-sync', name: 'Frankfurt Sync', count: 5 },
+    ],
+    folders: {
+      'eu-payments': {
+        id: 'eu-payments',
+        name: 'EU Payments',
+        breadcrumb: 'FIELDNOTE / EU-PROD / FOLDERS',
+        owner: 'Priya Shah',
+        workflows: [
+          {
+            id: 'wf-eu-1',
+            name: 'SEPA settlement batch',
+            source: 'adyen',
+            target: 'netsuite-eu',
+            iconType: 'card',
+            runs24h: makeRuns(24, 0, 0),
+            status: { type: 'healthy', label: 'Healthy' },
+            folderId: 'eu-payments',
+          },
+          {
+            id: 'wf-eu-2',
+            name: 'VAT invoice validation',
+            source: 'stripe-eu',
+            target: 'sap',
+            iconType: 'document',
+            runs24h: makeRuns(24, 0, 0),
+            status: { type: 'healthy', label: 'Healthy' },
+            folderId: 'eu-payments',
+          },
+        ],
+        subfolders: [],
+        activities: [
+          {
+            id: 'act-eu-1',
+            type: 'success',
+            title: 'SEPA settlement batch settled',
+            subtitle: 'R-9104 · €148,200 matched',
+            time: '10:30',
+          },
+        ],
+        stats: {
+          runsThisWeek: '1,840',
+          successRate: '99.9%',
+          medianRun: '3.1 s',
+          created: '12 Jan 2025',
+        },
+        people: [
+          { id: 'p-priya', initials: 'PS', name: 'Priya Shah', role: 'Owner', team: 'Finance EU' },
+          { id: 'p-dana', initials: 'DK', name: 'Dana Kim', role: 'Editor', team: 'Ops lead' },
+        ],
+      },
+      'gdpr-audits': {
+        id: 'gdpr-audits',
+        name: 'GDPR Audits',
+        breadcrumb: 'FIELDNOTE / EU-PROD / FOLDERS',
+        owner: 'Dana Kim',
+        workflows: [
+          {
+            id: 'wf-eu-3',
+            name: 'Right-to-erasure purge',
+            source: 'postgres-eu',
+            target: 's3-eu-central',
+            iconType: 'refresh',
+            runs24h: makeRuns(24, 0, 0),
+            status: { type: 'scheduled', label: 'Next 16:00' },
+            folderId: 'gdpr-audits',
+          },
+        ],
+        subfolders: [],
+        activities: [
+          {
+            id: 'act-eu-2',
+            type: 'success',
+            title: 'Right-to-erasure purge verified',
+            subtitle: 'R-9098 · 0 orphaned records',
+            time: 'Yesterday',
+          },
+        ],
+        stats: {
+          runsThisWeek: '310',
+          successRate: '100%',
+          medianRun: '2.4 s',
+          created: '22 Feb 2025',
+        },
+        people: [
+          { id: 'p-dana', initials: 'DK', name: 'Dana Kim', role: 'Owner', team: 'Ops lead' },
+        ],
+      },
+      'frankfurt-sync': {
+        id: 'frankfurt-sync',
+        name: 'Frankfurt Sync',
+        breadcrumb: 'FIELDNOTE / EU-PROD / FOLDERS',
+        owner: 'Tomás Rivera',
+        workflows: [
+          {
+            id: 'wf-eu-4',
+            name: 'eu-central-1 ledger mirror',
+            source: 'kafka-eu',
+            target: 'bigquery-eu',
+            iconType: 'download',
+            runs24h: makeRuns(24, 0, 0),
+            status: { type: 'healthy', label: 'Healthy' },
+            folderId: 'frankfurt-sync',
+          },
+        ],
+        subfolders: [],
+        activities: [
+          {
+            id: 'act-eu-3',
+            type: 'success',
+            title: 'eu-central-1 mirror synced',
+            subtitle: 'R-9102 · 1.2M events',
+            time: '11:00',
+          },
+        ],
+        stats: {
+          runsThisWeek: '920',
+          successRate: '99.7%',
+          medianRun: '5.0 s',
+          created: '05 Mar 2025',
+        },
+        people: [
+          { id: 'p-tomas', initials: 'TR', name: 'Tomás Rivera', role: 'Owner', team: 'IT EU' },
+        ],
+      },
+    },
+    approvals: [
+      {
+        id: 'apr-eu-1',
+        workflowName: 'SEPA settlement batch',
+        requestedBy: 'Priya Shah',
+        folder: 'EU Payments',
+        summary: 'Enable instant SEPA payout routing for DE & NL',
+        requestedAt: '40m ago',
+        status: 'pending',
+      },
+      {
+        id: 'apr-eu-2',
+        workflowName: 'Right-to-erasure purge',
+        requestedBy: 'Dana Kim',
+        folder: 'GDPR Audits',
+        summary: 'Approve weekly PII anonymization job in eu-central-1',
+        requestedAt: '3h ago',
+        status: 'pending',
+      },
+    ],
+  },
+};

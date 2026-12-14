@@ -34,13 +34,13 @@ import { useWorkspace } from '@/context/WorkspaceContext';
 
 export function ActivityRail() {
   const pathname = usePathname();
-  const { pendingApprovalCount, openNewWorkflowModal, setSearchOpen } =
-    useWorkspace();
+  const { pendingApprovalCount, openNewWorkflowModal } = useWorkspace();
 
   const isOverview = pathname === '/overview' || pathname === '/';
   const isWorkflows = pathname === '/workflows';
   const isApprovals = pathname === '/approvals';
-  const isRuns = pathname === '/runs';
+  const isRuns = pathname === '/runs' || pathname === '/queued';
+  const isIntegrations = pathname === '/integrations';
   const isAi = pathname === '/ai';
   const isFolders = pathname.startsWith('/folders');
 
@@ -117,15 +117,13 @@ export function ActivityRail() {
           icon={<Folder className="w-4 h-4" strokeWidth={1.75} />}
         />
 
-        {/* Integrations / Command Search */}
-        <button
-          type="button"
-          onClick={() => setSearchOpen(true)}
-          title="Search integrations & commands (⌘K)"
-          className="w-10 h-10 rounded-[13px] text-[#7D828E] hover:text-white hover:bg-[#23252A] flex items-center justify-center transition-colors cursor-pointer"
-        >
-          <Plug className="w-[17px] h-[17px]" strokeWidth={1.75} />
-        </button>
+        {/* Integrations */}
+        <RailIconLink
+          href="/integrations"
+          active={isIntegrations}
+          label="Integrations"
+          icon={<Plug className="w-[17px] h-[17px]" strokeWidth={1.75} />}
+        />
 
         <RailIconLink
           href="/ai"
@@ -170,8 +168,8 @@ export function ActivityRail() {
         </div>
 
         <Link
-          href="/overview"
-          title="Console settings & overview"
+          href="/settings"
+          title="Account, SSO & Console Settings"
           className="w-10 h-10 rounded-[15px] bg-[#16171A] hover:bg-[#26282E] text-white flex items-center justify-center transition-colors"
         >
           <SlidersHorizontal className="w-[17px] h-[17px]" strokeWidth={1.75} />

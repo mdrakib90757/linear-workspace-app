@@ -20,30 +20,48 @@
  * ============================================================================
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
+  Check,
   CheckCircle2,
   ChevronsUpDown,
   Clock,
   Folder,
   LayoutGrid,
+  LogOut,
   Plus,
   Search,
+  Settings,
   Waypoints,
 } from 'lucide-react';
-import { SIDEBAR_FOLDERS } from '@/data/mockWorkspace';
-import { useWorkspace } from '@/context/WorkspaceContext';
+import { WORKSPACE_PRESETS } from '@/data/mockWorkspace';
+import { useWorkspace, WORKSPACES } from '@/context/WorkspaceContext';
 
 export function WorkspaceSidebar() {
   const pathname = usePathname();
+  const router = useRouter();
   const {
+    sidebarFolders,
+    liveCounts,
+    envBadge,
     totalWorkflowCount,
     pendingApprovalCount,
     setSearchOpen,
     openNewWorkflowModal,
+    activeWorkspaceId,
+    setActiveWorkspaceId,
+    user,
+    signOut,
+    showToast,
   } = useWorkspace();
+
+  const [wsOpen, setWsOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+
+  const currentWorkspace =
+    WORKSPACES.find((w) => w.id === activeWorkspaceId) ?? WORKSPACES[0];
 
   // Determine active folder ID from URL (`/folders/[folderId]`, defaulting `/` -> `finance`)
   const activeFolderId =
@@ -60,25 +78,78 @@ export function WorkspaceSidebar() {
     >
       <div className="flex flex-col gap-6">
         {/* Workspace Header Switcher */}
-        <Link
-          href="/folders/finance"
-          className="flex items-center justify-between px-1 py-0.5 rounded-xl hover:bg-black/[0.03] transition-colors"
-        >
-          <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-[12px] bg-[#151619] text-white flex items-center justify-center font-semibold text-[15px] shadow-sm">
-              F
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => {
+              setWsOpen((p) => !p);
+              setUserMenuOpen(false);
+            }}
+            className="w-full flex items-center justify-between px-1 py-0.5 rounded-xl hover:bg-black/[0.03] transition-colors text-left cursor-pointer"
+          >
+            <div className="flex items-center gap-2.5">
+              <div className="w-10 h-10 rounded-[12px] bg-[#151619] text-white flex items-center justify-center font-semibold text-[15px] shadow-sm">
+                F
+              </div>
+              <div className="flex flex-col">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[14.5px] font-bold text-[#141518] leading-tight tracking-[-0.01em]">
+                    {currentWorkspace.name}
+                  </span>
+                  {envBadge && (
+                    <span
+                      className={`px-1.5 py-0.5 rounded-full text-[9px] font-bold tracking-wider uppercase leading-none ${
+                        envBadge.tone === 'sandbox'
+                          ? 'bg-[#FEF6E6] border border-[#F6DFB0] text-[#9A5B13]'
+                          : 'bg-[#EEF4FF] border border-[#D3E2FE] text-[#1D4ED8]'
+                      }`}
+                    >
+                      {envBadge.label}
+                    </span>
+                  )}
+                </div>
+                <span className="text-[11.5px] font-medium text-[#737884] leading-tight mt-0.5">
+                  {currentWorkspace.subtitle}
+                </span>
+              </div>
             </div>
-            <div className="flex flex-col">
-              <span className="text-[14.5px] font-bold text-[#141518] leading-tight tracking-[-0.01em]">
-                Fieldnote
-              </span>
-              <span className="text-[11.5px] font-medium text-[#737884] leading-tight mt-0.5">
-                Ops workspace
-              </span>
+            <ChevronsUpDown className="w-3.5 h-3.5 text-[#8E939E]" />
+          </button>
+
+          {wsOpen && (
+            <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-40 bg-white border border-[#E4E6EB] rounded-[16px] p-1.5 fn-card-shadow fn-modal-in">
+              {WORKSPACES.map((ws) => {
+                const selected = ws.id === activeWorkspaceId;
+                return (
+                  <button
+                    key={ws.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveWorkspaceId(ws.id);
+                      setWsOpen(false);
+                      showToast(`Switched to ${ws.subtitle}`, 'info');
+                      if (pathname.startsWith('/folders/')) {
+                        const firstFolder = WORKSPACE_PRESETS[ws.id]?.sidebarFolders[0]?.id;
+                        if (firstFolder) router.push(`/folders/${firstFolder}`);
+                      }
+                    }}
+                    className={`w-full flex items-center justify-between px-2.5 py-2 rounded-[11px] text-left cursor-pointer ${
+                      selected ? 'bg-[#151619] text-white' : 'hover:bg-[#F3F4F6] text-[#141518]'
+                    }`}
+                  >
+                    <div>
+                      <p className="text-[12.5px] font-bold leading-tight">{ws.name}</p>
+                      <p className={`text-[11px] ${selected ? 'text-white/70' : 'text-[#7A808C]'}`}>
+                        {ws.subtitle}
+                      </p>
+                    </div>
+                    {selected && <Check className="w-3.5 h-3.5 text-[#C8F64B]" />}
+                  </button>
+                );
+              })}
             </div>
-          </div>
-          <ChevronsUpDown className="w-3.5 h-3.5 text-[#8E939E]" />
-        </Link>
+          )}
+        </div>
 
         {/* Global Search Trigger (⌘K) */}
         <button
@@ -156,20 +227,24 @@ export function WorkspaceSidebar() {
                 <span>Running</span>
               </span>
               <span className="text-[12px] font-semibold text-[#7A808C] tabular-nums">
-                12
+                {liveCounts.running}
               </span>
             </Link>
 
             <Link
-              href="/runs"
-              className="flex items-center justify-between px-2 py-2 rounded-[10px] hover:bg-black/[0.03] transition-colors"
+              href="/queued"
+              className={`flex items-center justify-between px-2.5 py-2 rounded-[10px] transition-colors ${
+                pathname === '/queued'
+                  ? 'bg-white border border-[#E6E8EE] fn-subcard-shadow text-[#141518]'
+                  : 'hover:bg-black/[0.03]'
+              }`}
             >
               <span className="flex items-center gap-2.5 text-[13px] font-semibold text-[#1F2127]">
                 <span className="w-[9px] h-[9px] rotate-45 border-[1.6px] border-[#3B3F48] rounded-[1px] inline-block mx-[3px]" />
                 <span>Queued</span>
               </span>
               <span className="text-[12px] font-semibold text-[#7A808C] tabular-nums">
-                41
+                {liveCounts.queued}
               </span>
             </Link>
 
@@ -182,7 +257,7 @@ export function WorkspaceSidebar() {
                 <span>Failed today</span>
               </span>
               <span className="text-[12px] font-semibold text-[#7A808C] tabular-nums">
-                2
+                {liveCounts.failed}
               </span>
             </Link>
           </div>
@@ -205,7 +280,7 @@ export function WorkspaceSidebar() {
           </div>
 
           <div className="flex flex-col gap-2">
-            {SIDEBAR_FOLDERS.map((folder) => {
+            {sidebarFolders.map((folder) => {
               const isParentActive = activeFolderId === folder.id;
               const isChildActive = folder.children?.some(
                 (child) => child.id === activeFolderId
@@ -283,24 +358,56 @@ export function WorkspaceSidebar() {
         </div>
       </div>
 
-      {/* Bottom User Card */}
-      <div className="mt-4 pt-1">
-        <div className="bg-white border border-[#E7E9EE] rounded-[15px] px-3 py-2.5 flex items-center justify-between fn-subcard-shadow">
+      {/* Bottom User Card with Account & SSO Popover */}
+      <div className="mt-4 pt-1 relative">
+        {userMenuOpen && (
+          <div className="absolute left-0 right-0 bottom-[calc(100%+6px)] z-40 bg-white border border-[#E4E6EB] rounded-[16px] p-1.5 fn-card-shadow fn-modal-in flex flex-col gap-0.5">
+            <Link
+              href="/settings"
+              onClick={() => setUserMenuOpen(false)}
+              className="flex items-center gap-2.5 px-2.5 py-2 rounded-[10px] text-[12.5px] font-semibold text-[#141518] hover:bg-[#F3F4F6]"
+            >
+              <Settings className="w-3.5 h-3.5 text-[#5C616D]" />
+              <span>Account & SSO</span>
+            </Link>
+            <button
+              type="button"
+              onClick={() => {
+                setUserMenuOpen(false);
+                signOut();
+                router.push('/login');
+              }}
+              className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-[10px] text-[12.5px] font-semibold text-[#C83E31] hover:bg-[#FDF2F1] text-left cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>Sign out</span>
+            </button>
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={() => {
+            setUserMenuOpen((p) => !p);
+            setWsOpen(false);
+          }}
+          className="w-full bg-white border border-[#E7E9EE] rounded-[15px] px-3 py-2.5 flex items-center justify-between fn-subcard-shadow hover:border-[#D8DCE4] transition-colors text-left cursor-pointer"
+        >
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-full bg-[#ECEEF2] text-[#494E59] text-[11px] font-semibold flex items-center justify-center">
-              DK
+              {user.initials}
             </div>
             <div className="flex flex-col">
               <span className="text-[13px] font-bold text-[#141518] leading-tight">
-                Dana Kim
+                {user.name}
               </span>
               <span className="text-[11px] font-medium text-[#737884] leading-tight mt-0.5">
-                Ops lead
+                {user.role}
               </span>
             </div>
           </div>
           <ChevronsUpDown className="w-3.5 h-3.5 text-[#989DA7]" />
-        </div>
+        </button>
       </div>
     </aside>
   );

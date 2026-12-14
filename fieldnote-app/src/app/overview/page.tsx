@@ -236,7 +236,13 @@ const INITIAL_QUEUE: QueueCard[] = [
 ];
 
 export default function OverviewPage() {
-  const { totalWorkflowCount, openNewWorkflowModal } = useWorkspace();
+  const {
+    totalWorkflowCount,
+    openNewWorkflowModal,
+    envBadge,
+    overviewTotal,
+    overviewDelta,
+  } = useWorkspace();
   const [range, setRange] = useState<TimeRange>('Today');
   const [chartView, setChartView] = useState<'dots' | 'wave' | 'bars'>('dots');
   const [retriesPaused, setRetriesPaused] = useState(false);
@@ -258,9 +264,22 @@ export default function OverviewPage() {
           <p className="text-[10.5px] font-bold tracking-[0.08em] text-[#8A8F9A] uppercase">
             FIELDNOTE / OVERVIEW
           </p>
-          <h1 className="text-[32px] font-bold text-[#141518] tracking-[-0.03em] leading-tight mt-0.5">
-            Overview
-          </h1>
+          <div className="flex items-center gap-2.5 mt-0.5">
+            <h1 className="text-[32px] font-bold text-[#141518] tracking-[-0.03em] leading-tight">
+              Overview
+            </h1>
+            {envBadge && (
+              <span
+                className={`px-2.5 py-0.5 rounded-full text-[10.5px] font-bold tracking-wider uppercase ${
+                  envBadge.tone === 'sandbox'
+                    ? 'bg-[#FEF6E6] border border-[#F6DFB0] text-[#9A5B13]'
+                    : 'bg-[#EEF4FF] border border-[#D3E2FE] text-[#1D4ED8]'
+                }`}
+              >
+                {envBadge.label}
+              </span>
+            )}
+          </div>
           <p className="text-[13px] font-medium text-[#6C717D] mt-0.5">
             Wednesday, 18 November · 11:02
           </p>
@@ -393,12 +412,12 @@ export default function OverviewPage() {
           {/* Left Big Counter & Summary */}
           <div>
             <div className="text-[54px] font-light tracking-[-0.04em] leading-none text-[#141518] tabular-nums">
-              {metrics.total}
+              {range === 'Today' ? overviewTotal : metrics.total}
             </div>
 
             <div className="flex items-center gap-2 mt-2.5">
               <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#D3FA5C] text-[#141518] text-[11.5px] font-bold">
-                {metrics.delta}
+                {range === 'Today' ? overviewDelta : metrics.delta}
               </span>
               <span className="text-[12px] font-medium text-[#6C717D]">
                 {metrics.vsLabel}

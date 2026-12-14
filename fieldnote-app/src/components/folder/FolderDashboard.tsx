@@ -33,7 +33,7 @@ interface FolderDashboardProps {
 }
 
 export function FolderDashboard({ folderId }: FolderDashboardProps) {
-  const { folders, openNewWorkflowModal, openShareModal } = useWorkspace();
+  const { folders, envBadge, openNewWorkflowModal, openShareModal } = useWorkspace();
   const folder = folders[folderId];
 
   if (!folder) {
@@ -63,9 +63,22 @@ export function FolderDashboard({ folderId }: FolderDashboardProps) {
           <p className="text-[10.5px] font-bold tracking-[0.08em] text-[#8A8F9A] uppercase">
             {folder.breadcrumb}
           </p>
-          <h1 className="text-[32px] font-bold text-[#141518] tracking-[-0.03em] leading-tight mt-0.5">
-            {folder.name}
-          </h1>
+          <div className="flex items-center gap-2.5 mt-0.5">
+            <h1 className="text-[32px] font-bold text-[#141518] tracking-[-0.03em] leading-tight">
+              {folder.name}
+            </h1>
+            {envBadge && (
+              <span
+                className={`px-2.5 py-0.5 rounded-full text-[10.5px] font-bold tracking-wider uppercase ${
+                  envBadge.tone === 'sandbox'
+                    ? 'bg-[#FEF6E6] border border-[#F6DFB0] text-[#9A5B13]'
+                    : 'bg-[#EEF4FF] border border-[#D3E2FE] text-[#1D4ED8]'
+                }`}
+              >
+                {envBadge.label}
+              </span>
+            )}
+          </div>
           <p className="text-[13px] font-medium text-[#6C717D] mt-0.5">
             {folder.workflows.length} workflows · {folder.subfolders.length}{' '}
             subfolders · owner {folder.owner}
