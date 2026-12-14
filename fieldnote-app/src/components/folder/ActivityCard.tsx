@@ -27,7 +27,7 @@ export function ActivityCard({ activities }: ActivityCardProps) {
         Activity
       </h2>
 
-      <div className="divide-y divide-[#F1F2F5] flex-1 min-h-0 overflow-y-auto pr-1">
+      <div className="divide-y divide-[#F1F2F5] flex-1 min-h-0 overflow-y-auto overflow-x-hidden pr-1">
         {activities.map((item) => (
           <div
             key={item.id}

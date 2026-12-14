@@ -63,7 +63,7 @@ export function WorkflowsCard({ workflows }: WorkflowsCardProps) {
       </div>
 
       {/* Workflow Rows (scrolls internally inside card) */}
-      <div className="divide-y divide-[#F1F2F5] flex-1 min-h-0 overflow-y-auto pr-1">
+      <div className="divide-y divide-[#F1F2F5] flex-1 min-h-0 overflow-y-auto overflow-x-hidden pr-1">
         {workflows.map((wf) => (
           <div
             key={wf.id}

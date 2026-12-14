@@ -150,21 +150,39 @@ body {
   animation: fnFlowDash 2.2s linear infinite;
 }
 
-/* Subtle custom scrollbar for dense ops lists */
+/* Modern ultra-thin, hover-reveal scrollbars (no clunky tracks or horizontal bars) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+*:hover {
+  scrollbar-color: rgba(20, 21, 24, 0.18) transparent;
+}
+
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 4px;
+  height: 4px;
 }
 
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
 ::-webkit-scrollbar-thumb {
-  background: #d5d8df;
+  background: transparent;
   border-radius: 9999px;
+  transition: background-color 180ms ease;
+}
+
+*:hover::-webkit-scrollbar-thumb {
+  background: rgba(20, 21, 24, 0.16);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #b8bdc7;
+  background: rgba(20, 21, 24, 0.34);
 }

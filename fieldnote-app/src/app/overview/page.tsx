@@ -633,7 +633,7 @@ export default function OverviewPage() {
           </div>
 
           {/* Workflow Rows (scrolls internally) */}
-          <div className="divide-y divide-[#F1F2F5] flex-1 min-h-0 overflow-y-auto pr-1">
+          <div className="divide-y divide-[#F1F2F5] flex-1 min-h-0 overflow-y-auto overflow-x-hidden pr-1">
             {visibleWorkflows.map((wf) => (
               <div
                 key={wf.id}
@@ -728,7 +728,7 @@ export default function OverviewPage() {
               </Link>
             </div>
 
-            <div className="flex flex-col gap-2.5 flex-1 min-h-0 overflow-y-auto pr-1 pb-1">
+            <div className="flex flex-col gap-2.5 flex-1 min-h-0 overflow-y-auto overflow-x-hidden pr-1 pb-1">
               {queue.length === 0 ? (
                 <div className="bg-[#FAFBFD] border border-[#EAECEF] rounded-[16px] p-6 text-center text-[13px] font-medium text-[#7A808C]">
                   All caught up — no approvals waiting on you.
