@@ -26,8 +26,8 @@ import { ShareModal } from '@/components/modals/ShareModal';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen w-full bg-[#E7E8EC] p-3 md:p-5 flex">
-      <div className="w-full flex gap-3 items-stretch">
+    <div className="min-h-screen md:h-screen md:overflow-hidden w-full bg-[#E7E8EC] p-3 md:p-5 flex">
+      <div className="w-full flex gap-3 items-stretch min-h-0">
         {/* Column 1: Narrow Telemetry & Quick-Switch Rail */}
         <Suspense fallback={<div className="hidden md:block w-[72px] shrink-0" />}>
           <ActivityRail />
@@ -42,8 +42,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <WorkspaceSidebar />
         </Suspense>
 
-        {/* Column 3: Main Content Container */}
-        <main className="flex-1 min-w-0 bg-[#F6F7F9] border border-[#E7E9EE] rounded-[28px] p-5 md:p-7 lg:px-9 lg:pt-6 lg:pb-8 fn-shell-shadow overflow-x-hidden">
+        {/* Column 3: Main Content Container (fixed frame; lists scroll inside their cards) */}
+        <main className="flex-1 min-w-0 min-h-0 bg-[#F6F7F9] border border-[#E7E9EE] rounded-[28px] p-5 md:p-6 fn-shell-shadow overflow-hidden flex flex-col">
           <Suspense fallback={null}>{children}</Suspense>
         </main>
       </div>

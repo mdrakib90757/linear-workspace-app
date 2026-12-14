@@ -22,12 +22,12 @@ interface ActivityCardProps {
 
 export function ActivityCard({ activities }: ActivityCardProps) {
   return (
-    <section className="bg-white border border-[#EAECEF] rounded-[20px] px-5 py-4 fn-card-shadow">
-      <h2 className="text-[14.5px] font-semibold text-[#151619] tracking-[-0.01em] mb-2">
+    <section className="bg-white border border-[#EAECEF] rounded-[20px] px-5 py-4 fn-card-shadow flex flex-col flex-1 min-h-0">
+      <h2 className="text-[15.5px] font-bold text-[#141518] tracking-[-0.015em] mb-2 shrink-0">
         Activity
       </h2>
 
-      <div className="divide-y divide-[#F1F2F5]">
+      <div className="divide-y divide-[#F1F2F5] flex-1 min-h-0 overflow-y-auto pr-1">
         {activities.map((item) => (
           <div
             key={item.id}
@@ -36,16 +36,16 @@ export function ActivityCard({ activities }: ActivityCardProps) {
             <div className="flex items-start gap-3 min-w-0">
               <ActivityIcon type={item.type} />
               <div className="flex flex-col min-w-0">
-                <span className="text-[12.5px] font-semibold text-[#151619] leading-snug truncate">
+                <span className="text-[13px] font-bold text-[#141518] leading-snug truncate">
                   {item.title}
                 </span>
-                <span className="text-[11px] text-[#8B909A] leading-snug mt-0.5 truncate">
+                <span className="text-[11.5px] font-medium text-[#7A808C] leading-snug mt-0.5 truncate">
                   {item.subtitle}
                 </span>
               </div>
             </div>
 
-            <span className="text-[11px] text-[#989DA7] whitespace-nowrap pt-0.5 shrink-0">
+            <span className="text-[11.5px] font-medium text-[#8B909A] whitespace-nowrap pt-0.5 shrink-0">
               {item.time}
             </span>
           </div>

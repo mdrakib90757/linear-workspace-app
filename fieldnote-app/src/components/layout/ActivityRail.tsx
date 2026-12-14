@@ -41,6 +41,7 @@ export function ActivityRail() {
   const isWorkflows = pathname === '/workflows';
   const isApprovals = pathname === '/approvals';
   const isRuns = pathname === '/runs';
+  const isAi = pathname === '/ai';
   const isFolders = pathname.startsWith('/folders');
 
   return (
@@ -126,14 +127,12 @@ export function ActivityRail() {
           <Plug className="w-[17px] h-[17px]" strokeWidth={1.75} />
         </button>
 
-        <button
-          type="button"
-          onClick={() => setSearchOpen(true)}
-          title="Fieldnote AI Assistant / Quick Command"
-          className="w-10 h-10 rounded-[13px] text-[#7D828E] hover:text-[#B7F32B] hover:bg-[#23252A] flex items-center justify-center transition-colors cursor-pointer"
-        >
-          <Sparkles className="w-4 h-4" strokeWidth={1.75} />
-        </button>
+        <RailIconLink
+          href="/ai"
+          active={isAi}
+          label="Mullion AI"
+          icon={<Sparkles className="w-4 h-4" strokeWidth={1.75} />}
+        />
       </div>
 
       {/* 2. Middle 24H Telemetry Sparkline Pill */}

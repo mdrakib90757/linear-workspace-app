@@ -32,10 +32,10 @@ export function SubfoldersCard({ subfolders }: SubfoldersCardProps) {
     <section className="bg-white border border-[#EAECEF] rounded-[20px] px-5 py-4 fn-card-shadow">
       {/* Header */}
       <div className="flex items-center gap-2 mb-3.5">
-        <h2 className="text-[14.5px] font-semibold text-[#151619] tracking-[-0.01em]">
+        <h2 className="text-[15.5px] font-bold text-[#141518] tracking-[-0.015em]">
           Subfolders
         </h2>
-        <span className="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1.5 rounded-full bg-[#C8F64B] text-[#151619] text-[11px] font-semibold tabular-nums">
+        <span className="inline-flex items-center justify-center min-w-[21px] h-[21px] px-1.5 rounded-full bg-[#C8F64B] text-[#141518] text-[11px] font-bold tabular-nums">
           {subfolders.length}
         </span>
       </div>
@@ -59,10 +59,10 @@ export function SubfoldersCard({ subfolders }: SubfoldersCardProps) {
             </div>
 
             <div className="mt-3">
-              <h3 className="text-[13px] font-semibold text-[#151619] leading-snug">
+              <h3 className="text-[13.5px] font-bold text-[#141518] leading-snug">
                 {sub.name}
               </h3>
-              <p className="text-[11px] text-[#8B909A] leading-snug mt-0.5 line-clamp-2">
+              <p className="text-[11.5px] font-medium text-[#7A808C] leading-snug mt-0.5 line-clamp-2">
                 {sub.description}
               </p>
             </div>

@@ -22,8 +22,8 @@ export default function WorkflowsPage() {
   const allWorkflows = Object.values(folders).flatMap((f) => f.workflows);
 
   return (
-    <div className="flex flex-col gap-5">
-      <header className="flex items-end justify-between gap-4">
+    <div className="flex flex-col gap-4 flex-1 min-h-0">
+      <header className="flex items-end justify-between gap-4 shrink-0">
         <div>
           <p className="text-[10px] font-semibold tracking-[0.08em] text-[#8E939E] uppercase">
             FIELDNOTE / WORKSPACE

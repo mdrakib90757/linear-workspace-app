@@ -20,8 +20,8 @@ export default function ApprovalsPage() {
   const { approvals, pendingApprovalCount, resolveApproval } = useWorkspace();
 
   return (
-    <div className="flex flex-col gap-5">
-      <header>
+    <div className="flex flex-col gap-4 flex-1 min-h-0">
+      <header className="shrink-0">
         <p className="text-[10px] font-semibold tracking-[0.08em] text-[#8E939E] uppercase">
           FIELDNOTE / WORKSPACE
         </p>
@@ -33,8 +33,9 @@ export default function ApprovalsPage() {
         </p>
       </header>
 
-      <section className="bg-white border border-[#EAECEF] rounded-[20px] p-5 fn-card-shadow divide-y divide-[#F1F2F5]">
-        {approvals.map((item) => (
+      <section className="bg-white border border-[#EAECEF] rounded-[20px] p-5 fn-card-shadow flex-1 min-h-0 flex flex-col">
+        <div className="divide-y divide-[#F1F2F5] flex-1 min-h-0 overflow-y-auto pr-1">
+          {approvals.map((item) => (
           <div
             key={item.id}
             className="py-3.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
@@ -90,6 +91,7 @@ export default function ApprovalsPage() {
             </div>
           </div>
         ))}
+        </div>
       </section>
     </div>
   );

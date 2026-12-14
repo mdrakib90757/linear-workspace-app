@@ -56,17 +56,17 @@ export function FolderDashboard({ folderId }: FolderDashboardProps) {
   }
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-4 flex-1 min-h-0">
       {/* Top Folder Header */}
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 shrink-0">
         <div>
-          <p className="text-[10px] font-semibold tracking-[0.08em] text-[#8E939E] uppercase">
+          <p className="text-[10.5px] font-bold tracking-[0.08em] text-[#8A8F9A] uppercase">
             {folder.breadcrumb}
           </p>
-          <h1 className="text-[28px] font-bold text-[#151619] tracking-[-0.025em] leading-tight mt-0.5">
+          <h1 className="text-[32px] font-bold text-[#141518] tracking-[-0.03em] leading-tight mt-0.5">
             {folder.name}
           </h1>
-          <p className="text-[12.5px] text-[#7D828D] mt-0.5">
+          <p className="text-[13px] font-medium text-[#6C717D] mt-0.5">
             {folder.workflows.length} workflows · {folder.subfolders.length}{' '}
             subfolders · owner {folder.owner}
           </p>
@@ -77,34 +77,34 @@ export function FolderDashboard({ folderId }: FolderDashboardProps) {
           <button
             type="button"
             onClick={() => openShareModal(folder.id)}
-            className="inline-flex items-center gap-1.5 bg-white hover:bg-[#FAFBFD] border border-[#E4E6EB] text-[#151619] text-[12.5px] font-medium px-3.5 py-2 rounded-full fn-subcard-shadow transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 bg-white hover:bg-[#FAFBFD] border border-[#E4E6EB] text-[#141518] text-[13px] font-semibold px-4 py-2 rounded-full fn-subcard-shadow transition-colors cursor-pointer"
           >
-            <Users className="w-3.5 h-3.5 text-[#5C616D]" strokeWidth={1.85} />
+            <Users className="w-3.5 h-3.5 text-[#5C616D]" strokeWidth={2} />
             <span>Share</span>
           </button>
 
           <button
             type="button"
             onClick={() => openNewWorkflowModal(folder.id)}
-            className="inline-flex items-center gap-1.5 bg-[#151619] hover:bg-[#25272C] text-white text-[12.5px] font-medium px-4 py-2 rounded-full fn-subcard-shadow transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 bg-[#151619] hover:bg-[#25272C] text-white text-[13px] font-semibold px-4 py-2 rounded-full fn-subcard-shadow transition-colors cursor-pointer"
           >
-            <Plus className="w-3.5 h-3.5" strokeWidth={2.2} />
+            <Plus className="w-3.5 h-3.5" strokeWidth={2.4} />
             <span>New workflow</span>
           </button>
         </div>
       </header>
 
       {/* Main 2-Column Content Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_272px] gap-4 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_272px] gap-4 items-stretch flex-1 min-h-0">
         {/* Left Column: Workflows -> Subfolders -> Activity */}
-        <div className="flex flex-col gap-4 min-w-0">
+        <div className="flex flex-col gap-4 min-w-0 min-h-0">
           <WorkflowsCard workflows={folder.workflows} />
           <SubfoldersCard subfolders={folder.subfolders} />
           <ActivityCard activities={folder.activities} />
         </div>
 
         {/* Right Column: About this folder */}
-        <div className="min-w-0">
+        <div className="min-w-0 min-h-0">
           <AboutFolderCard
             folderId={folder.id}
             stats={folder.stats}

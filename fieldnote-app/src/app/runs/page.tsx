@@ -20,8 +20,8 @@ export default function RunsPage() {
   const allActivities = Object.values(folders).flatMap((f) => f.activities);
 
   return (
-    <div className="flex flex-col gap-5">
-      <header>
+    <div className="flex flex-col gap-4 flex-1 min-h-0">
+      <header className="shrink-0">
         <p className="text-[10px] font-semibold tracking-[0.08em] text-[#8E939E] uppercase">
           FIELDNOTE / WORKSPACE
         </p>

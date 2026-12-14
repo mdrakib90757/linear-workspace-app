@@ -8,20 +8,21 @@
  *   - Loaded globally in `src/app/layout.tsx`.
  * WHY USED:
  *   - Encodes the exact Fieldnote matte light-gray canvas (#E7E8EC), crisp
- *     neutral borders (#E8EAEF), lime-green accent (#C8F64B), and the signature
- *     downward card shadows requested to match the reference design 1:1.
+ *     neutral borders (#E6E8EE), lime-green accent (#C8F64B), crisp bold
+ *     typography hierarchy, and pronounced downward card shadows matching
+ *     the Fieldnote Ops Console design.
  * ============================================================================
  */
 
 :root {
-  --fn-canvas: #e7e8ec;
+  --fn-canvas: #e6e8ec;
   --fn-surface-muted: #f5f6f8;
   --fn-surface-card: #ffffff;
-  --fn-border: #e9ebef;
-  --fn-border-strong: #dfe2e8;
-  --fn-ink-primary: #151619;
-  --fn-ink-secondary: #5c616d;
-  --fn-ink-muted: #8b909a;
+  --fn-border: #e6e8ee;
+  --fn-border-strong: #d8dce4;
+  --fn-ink-primary: #141518;
+  --fn-ink-secondary: #4e535e;
+  --fn-ink-muted: #7b808c;
   --fn-lime: #c8f64b;
   --fn-lime-rail: #b7f32b;
   --fn-alert-red: #dc4a38;
@@ -29,7 +30,7 @@
 }
 
 @theme inline {
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter", "Segoe UI Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -38,6 +39,7 @@ body {
   background-color: var(--fn-canvas);
   color: var(--fn-ink-primary);
   font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -45,29 +47,30 @@ body {
 /* Main outer panels (Sidebar, Main Content Shell, Light Rail Pills) */
 .fn-shell-shadow {
   box-shadow:
-    0 18px 38px -14px rgba(17, 24, 39, 0.11),
-    0 4px 12px -2px rgba(17, 24, 39, 0.05);
+    0 20px 40px -14px rgba(17, 24, 39, 0.14),
+    0 6px 16px -4px rgba(17, 24, 39, 0.06);
 }
 
-/* Primary white content cards (Workflows, Subfolders, Activity, About this folder) */
+/* Primary white content cards (Runs today, Workflows, Needs you, Subfolders, Activity, About) */
 .fn-card-shadow {
   box-shadow:
-    0 12px 26px -10px rgba(17, 24, 39, 0.085),
-    0 3px 8px -2px rgba(17, 24, 39, 0.04);
+    0 18px 32px -12px rgba(17, 24, 39, 0.12),
+    0 6px 14px -4px rgba(17, 24, 39, 0.06),
+    0 1px 2px 0 rgba(17, 24, 39, 0.04);
 }
 
-/* Nested mini-cards (Subfolder tiles, People tiles, Active folder item, Header buttons) */
+/* Nested mini-cards (Approval tiles, Subfolder tiles, People tiles, Active sidebar pill, Buttons) */
 .fn-subcard-shadow {
   box-shadow:
-    0 6px 14px -6px rgba(17, 24, 39, 0.075),
-    0 1px 3px 0 rgba(17, 24, 39, 0.04);
+    0 8px 18px -6px rgba(17, 24, 39, 0.1),
+    0 2px 6px -1px rgba(17, 24, 39, 0.05);
 }
 
 /* Leftmost dark vertical tool rail */
 .fn-dark-rail-shadow {
   box-shadow:
-    0 16px 30px -10px rgba(15, 17, 21, 0.42),
-    0 4px 10px -2px rgba(15, 17, 21, 0.22);
+    0 18px 34px -10px rgba(15, 17, 21, 0.46),
+    0 6px 12px -2px rgba(15, 17, 21, 0.24);
 }
 
 /* Subtle custom scrollbar for dense ops lists */

@@ -43,45 +43,45 @@ export function AboutFolderCard({
   };
 
   return (
-    <aside className="bg-white border border-[#EAECEF] rounded-[20px] px-5 py-4 fn-card-shadow flex flex-col h-full">
-      <h2 className="text-[14.5px] font-semibold text-[#151619] tracking-[-0.01em] mb-4">
+    <aside className="bg-white border border-[#EAECEF] rounded-[20px] px-5 py-4 fn-card-shadow flex flex-col h-full min-h-0">
+      <h2 className="text-[15.5px] font-bold text-[#141518] tracking-[-0.015em] mb-4 shrink-0">
         About this folder
       </h2>
 
       {/* Key-Value Telemetry List */}
-      <dl className="flex flex-col gap-3 text-[12.5px]">
+      <dl className="flex flex-col gap-3 text-[13px] shrink-0">
         <div className="flex items-center justify-between">
-          <dt className="text-[#8B909A]">Runs this week</dt>
-          <dd className="font-semibold text-[#151619] tabular-nums">
+          <dt className="font-medium text-[#7A808C]">Runs this week</dt>
+          <dd className="font-bold text-[#141518] tabular-nums">
             {stats.runsThisWeek}
           </dd>
         </div>
         <div className="flex items-center justify-between">
-          <dt className="text-[#8B909A]">Success rate</dt>
-          <dd className="font-semibold text-[#151619] tabular-nums">
+          <dt className="font-medium text-[#7A808C]">Success rate</dt>
+          <dd className="font-bold text-[#141518] tabular-nums">
             {stats.successRate}
           </dd>
         </div>
         <div className="flex items-center justify-between">
-          <dt className="text-[#8B909A]">Median run</dt>
-          <dd className="font-semibold text-[#151619] tabular-nums">
+          <dt className="font-medium text-[#7A808C]">Median run</dt>
+          <dd className="font-bold text-[#141518] tabular-nums">
             {stats.medianRun}
           </dd>
         </div>
         <div className="flex items-center justify-between">
-          <dt className="text-[#8B909A]">Created</dt>
-          <dd className="font-semibold text-[#151619]">{stats.created}</dd>
+          <dt className="font-medium text-[#7A808C]">Created</dt>
+          <dd className="font-bold text-[#141518]">{stats.created}</dd>
         </div>
       </dl>
 
-      <div className="h-px bg-[#F0F1F4] my-4" />
+      <div className="h-px bg-[#F0F1F4] my-4 shrink-0" />
 
       {/* PEOPLE Section */}
-      <p className="text-[10px] font-semibold tracking-[0.07em] text-[#969BA5] uppercase mb-2.5">
+      <p className="text-[10.5px] font-bold tracking-[0.07em] text-[#8E939E] uppercase mb-2.5 shrink-0">
         People
       </p>
 
-      <div className="flex flex-col gap-2.5">
+      <div className="flex flex-col gap-2.5 flex-1 min-h-0 overflow-y-auto pr-0.5 pb-1">
         {people.map((person) => (
           <button
             key={person.id}
@@ -95,10 +95,10 @@ export function AboutFolderCard({
                 {person.initials}
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="text-[12.5px] font-semibold text-[#151619] leading-tight truncate">
+                <span className="text-[13px] font-bold text-[#141518] leading-tight truncate">
                   {person.name}
                 </span>
-                <span className="text-[11px] text-[#8B909A] leading-tight mt-0.5 truncate">
+                <span className="text-[11.5px] font-medium text-[#7A808C] leading-tight mt-0.5 truncate">
                   {person.role} · {person.team}
                 </span>
               </div>
